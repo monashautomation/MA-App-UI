@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: registry.json is up to date with registry/ma
+        run: |
+          node scripts/build-registry-json.mjs
+          git diff --exit-code registry.json src/app/theme-inline.generated.css
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+
+  image:
+    needs: check
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    # Update this SHA once central-platform-argocd's scaffold is merged to main.
+    uses: monashautomation/central-platform-argocd/.github/workflows/build-image.yml@7e197e34c7725ae802d50609941dd0f4d5c1e57b
+    with:
+      app: ma-ui
+    secrets: inherit

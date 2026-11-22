@@ -1,0 +1,116 @@
+"use client";
+
+import { useState } from "react";
+import { toast } from "sonner";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/registry/ma/ui/alert-dialog";
+import { Button } from "@/registry/ma/ui/button";
+import { Checkbox } from "@/registry/ma/ui/checkbox";
+import { Input } from "@/registry/ma/ui/input";
+import { Label } from "@/registry/ma/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/ma/ui/select";
+import { Toaster } from "@/registry/ma/ui/sonner";
+import { Switch } from "@/registry/ma/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ma/ui/tabs";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/ma/ui/tooltip";
+
+export function FormDemo() {
+  const [notify, setNotify] = useState(true);
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-2">
+        <Label htmlFor="item">Item name</Label>
+        <Input id="item" placeholder="e.g. Prusa MK4 nozzle" />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="program">Program</Label>
+        <Select>
+          <SelectTrigger id="program" className="w-full">
+            <SelectValue placeholder="Choose a program" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="robotics">Smart Systems & Robotics</SelectItem>
+            <SelectItem value="manufacturing">Manufacturing</SelectItem>
+            <SelectItem value="sustainability">Sustainability</SelectItem>
+            <SelectItem value="medtech">Medtech</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="flex items-center gap-2">
+        <Checkbox id="agree" />
+        <Label htmlFor="agree">I've completed the induction</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <Switch id="notify" checked={notify} onCheckedChange={setNotify} />
+        <Label htmlFor="notify">Email me updates</Label>
+      </div>
+    </div>
+  );
+}
+
+export function OverlayDemo() {
+  return (
+    <TooltipProvider>
+      <Toaster />
+      <div className="flex flex-wrap gap-3">
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button variant="danger">Delete item</Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete this item?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Its loan history is kept, but it disappears from the inventory. This can't be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Keep item</AlertDialogCancel>
+              <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                Delete item
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+        <Button
+          variant="secondary"
+          onClick={() => toast.success("Saved", { description: "Your changes are live." })}
+        >
+          Show toast
+        </Button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button variant="outline">Hover me</Button>
+          </TooltipTrigger>
+          <TooltipContent>Tooltips explain, they never hold the only copy of information.</TooltipContent>
+        </Tooltip>
+      </div>
+    </TooltipProvider>
+  );
+}
+
+export function TabsDemo() {
+  return (
+    <Tabs defaultValue="daily">
+      <TabsList>
+        <TabsTrigger value="daily">Daily</TabsTrigger>
+        <TabsTrigger value="more">More</TabsTrigger>
+      </TabsList>
+      <TabsContent value="daily" className="pt-3 text-sm text-muted-foreground">
+        Things most people use every visit.
+      </TabsContent>
+      <TabsContent value="more" className="pt-3 text-sm text-muted-foreground">
+        Everything else.
+      </TabsContent>
+    </Tabs>
+  );
+}
