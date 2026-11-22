@@ -95,7 +95,12 @@ items.unshift({
   cssVars: { theme, light, dark },
   css: {
     '@import "tw-animate-css"': {},
-    "@media (prefers-color-scheme: dark)": { ':root:not(.light):not([data-theme="light"])': dark },
+    // css rules are written verbatim, so custom properties need their "--" here.
+    "@media (prefers-color-scheme: dark)": {
+      ':root:not(.light):not([data-theme="light"])': Object.fromEntries(
+        Object.entries(dark).map(([k, v]) => [`--${k}`, v]),
+      ),
+    },
   },
 });
 items.push({
