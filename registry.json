@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "monashautomation",
-  "homepage": "https://ui.monashautomation.com",
+  "homepage": "https://github.com/monashautomation/MA-App-UI",
   "items": [
     {
       "name": "ma-theme",
@@ -215,8 +215,8 @@
         "@radix-ui/react-alert-dialog"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/button.json",
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/button",
+        "@ma/utils"
       ],
       "files": [
         {
@@ -233,7 +233,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -251,7 +251,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -269,7 +269,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -287,7 +287,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -301,7 +301,7 @@
       "type": "registry:ui",
       "title": "card",
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -318,7 +318,7 @@
         "recharts"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -336,7 +336,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -354,8 +354,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/dialog.json",
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/dialog",
+        "@ma/utils"
       ],
       "files": [
         {
@@ -373,7 +373,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -391,7 +391,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -410,8 +410,8 @@
         "react-hook-form"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/label.json",
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/label",
+        "@ma/utils"
       ],
       "files": [
         {
@@ -428,7 +428,7 @@
         "@radix-ui/react-hover-card"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -442,7 +442,7 @@
       "type": "registry:ui",
       "title": "input",
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -459,7 +459,7 @@
         "@radix-ui/react-label"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -476,7 +476,7 @@
         "@radix-ui/react-popover"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -493,7 +493,7 @@
         "@radix-ui/react-scroll-area"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -511,7 +511,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -528,7 +528,7 @@
         "@radix-ui/react-separator"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -546,7 +546,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -565,14 +565,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/button.json",
-        "https://ui.monashautomation.com/r/input.json",
-        "https://ui.monashautomation.com/r/separator.json",
-        "https://ui.monashautomation.com/r/sheet.json",
-        "https://ui.monashautomation.com/r/skeleton.json",
-        "https://ui.monashautomation.com/r/tooltip.json",
-        "https://ui.monashautomation.com/r/use-mobile.json",
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/button",
+        "@ma/input",
+        "@ma/separator",
+        "@ma/sheet",
+        "@ma/skeleton",
+        "@ma/tooltip",
+        "@ma/use-mobile",
+        "@ma/utils"
       ],
       "files": [
         {
@@ -586,7 +586,7 @@
       "type": "registry:ui",
       "title": "skeleton",
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -617,7 +617,7 @@
         "@radix-ui/react-switch"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -631,7 +631,7 @@
       "type": "registry:ui",
       "title": "table",
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -648,7 +648,7 @@
         "@radix-ui/react-tabs"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -662,7 +662,7 @@
       "type": "registry:ui",
       "title": "textarea",
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -679,7 +679,7 @@
         "@radix-ui/react-tooltip"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -697,8 +697,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/ma-logo.json",
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/ma-logo",
+        "@ma/utils"
       ],
       "files": [
         {
@@ -740,7 +740,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -767,7 +767,7 @@
       "title": "program-tag",
       "description": "Program identity tag (Robotics, Manufacturing, Sustainability, Medtech).",
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/utils.json"
+        "@ma/utils"
       ],
       "files": [
         {
@@ -782,7 +782,7 @@
       "title": "sign-in-card",
       "description": "Signed-out landing card with the MA lettermark.",
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/ma-logo.json"
+        "@ma/ma-logo"
       ],
       "files": [
         {
@@ -797,7 +797,7 @@
       "title": "status-badge",
       "description": "Status badge with meaning-only colours (success, warning, info, danger, neutral).",
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/badge.json"
+        "@ma/badge"
       ],
       "files": [
         {
@@ -866,47 +866,47 @@
       "title": "Everything",
       "description": "Theme, fonts, every primitive and MA block, and the brand lint.",
       "registryDependencies": [
-        "https://ui.monashautomation.com/r/ma-theme.json",
-        "https://ui.monashautomation.com/r/alert-dialog.json",
-        "https://ui.monashautomation.com/r/alert.json",
-        "https://ui.monashautomation.com/r/badge.json",
-        "https://ui.monashautomation.com/r/breadcrumb.json",
-        "https://ui.monashautomation.com/r/button.json",
-        "https://ui.monashautomation.com/r/card.json",
-        "https://ui.monashautomation.com/r/chart.json",
-        "https://ui.monashautomation.com/r/checkbox.json",
-        "https://ui.monashautomation.com/r/command.json",
-        "https://ui.monashautomation.com/r/dialog.json",
-        "https://ui.monashautomation.com/r/dropdown-menu.json",
-        "https://ui.monashautomation.com/r/form.json",
-        "https://ui.monashautomation.com/r/hover-card.json",
-        "https://ui.monashautomation.com/r/input.json",
-        "https://ui.monashautomation.com/r/label.json",
-        "https://ui.monashautomation.com/r/popover.json",
-        "https://ui.monashautomation.com/r/scroll-area.json",
-        "https://ui.monashautomation.com/r/select.json",
-        "https://ui.monashautomation.com/r/separator.json",
-        "https://ui.monashautomation.com/r/sheet.json",
-        "https://ui.monashautomation.com/r/sidebar.json",
-        "https://ui.monashautomation.com/r/skeleton.json",
-        "https://ui.monashautomation.com/r/sonner.json",
-        "https://ui.monashautomation.com/r/switch.json",
-        "https://ui.monashautomation.com/r/table.json",
-        "https://ui.monashautomation.com/r/tabs.json",
-        "https://ui.monashautomation.com/r/textarea.json",
-        "https://ui.monashautomation.com/r/tooltip.json",
-        "https://ui.monashautomation.com/r/app-shell.json",
-        "https://ui.monashautomation.com/r/empty-state.json",
-        "https://ui.monashautomation.com/r/ma-logo.json",
-        "https://ui.monashautomation.com/r/outage-banner.json",
-        "https://ui.monashautomation.com/r/page-header.json",
-        "https://ui.monashautomation.com/r/program-tag.json",
-        "https://ui.monashautomation.com/r/sign-in-card.json",
-        "https://ui.monashautomation.com/r/status-badge.json",
-        "https://ui.monashautomation.com/r/ma-fonts.json",
-        "https://ui.monashautomation.com/r/utils.json",
-        "https://ui.monashautomation.com/r/use-mobile.json",
-        "https://ui.monashautomation.com/r/brand-lint.json"
+        "@ma/ma-theme",
+        "@ma/alert-dialog",
+        "@ma/alert",
+        "@ma/badge",
+        "@ma/breadcrumb",
+        "@ma/button",
+        "@ma/card",
+        "@ma/chart",
+        "@ma/checkbox",
+        "@ma/command",
+        "@ma/dialog",
+        "@ma/dropdown-menu",
+        "@ma/form",
+        "@ma/hover-card",
+        "@ma/input",
+        "@ma/label",
+        "@ma/popover",
+        "@ma/scroll-area",
+        "@ma/select",
+        "@ma/separator",
+        "@ma/sheet",
+        "@ma/sidebar",
+        "@ma/skeleton",
+        "@ma/sonner",
+        "@ma/switch",
+        "@ma/table",
+        "@ma/tabs",
+        "@ma/textarea",
+        "@ma/tooltip",
+        "@ma/app-shell",
+        "@ma/empty-state",
+        "@ma/ma-logo",
+        "@ma/outage-banner",
+        "@ma/page-header",
+        "@ma/program-tag",
+        "@ma/sign-in-card",
+        "@ma/status-badge",
+        "@ma/ma-fonts",
+        "@ma/utils",
+        "@ma/use-mobile",
+        "@ma/brand-lint"
       ],
       "files": []
     }

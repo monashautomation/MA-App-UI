@@ -1,18 +1,9 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  output: "standalone",
   poweredByHeader: false,
   async headers() {
     return [
-      {
-        // Registry JSON is fetched by the shadcn CLI from developers' machines and CI.
-        source: "/r/:path*",
-        headers: [
-          { key: "Access-Control-Allow-Origin", value: "*" },
-          { key: "Cache-Control", value: "public, max-age=300" },
-        ],
-      },
       {
         source: "/:path*",
         headers: [
