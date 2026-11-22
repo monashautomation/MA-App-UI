@@ -16,8 +16,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/reg
 import { Skeleton } from "@/registry/ma/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ma/ui/table";
 
-const REGISTRY = process.env.NEXT_PUBLIC_REGISTRY_URL ?? "https://ui.monashautomation.com";
-
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-20 rounded-2xl bg-card p-6">
@@ -54,7 +52,7 @@ export default function Showcase() {
     >
       <PageHeader
         title="Monash Automation UI"
-        description="Theme and components shared by every MA app. Install them as source with the shadcn CLI."
+        description="Theme and components shared by every MA app, installed as source code from this repo."
         actions={
           <Button asChild>
             <a href="#start">Get started</a>
@@ -66,21 +64,22 @@ export default function Showcase() {
         <Section id="start" title="Use it in an app">
           <ol className="list-decimal space-y-2 pl-5 text-sm [&_code]:[overflow-wrap:anywhere]">
             <li>
-              Tailwind 4 + shadcn <code>components.json</code> (the MA app template has both).
+              Apps made from <code>MA-App-Template</code> already have every component and the theme.
             </li>
             <li>
-              Install everything:{" "}
+              To add or update components in another app, from a checkout of this repo (after{" "}
+              <code>pnpm install</code>):{" "}
               <code className="rounded bg-muted px-1.5 py-0.5">
-                npx shadcn@latest add {REGISTRY}/r/ma-all.json
+                node scripts/add.mjs ../my-app button dialog
               </code>
             </li>
             <li>
-              Or pick items, e.g.{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5">{REGISTRY}/r/ma-theme.json</code>,{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5">{REGISTRY}/r/app-shell.json</code>
+              Everything at once:{" "}
+              <code className="rounded bg-muted px-1.5 py-0.5">node scripts/add.mjs ../my-app</code>. What
+              exists: <code>COMPONENTS.md</code>.
             </li>
             <li>
-              Import the font once in your root layout: <code>import &quot;@/lib/ma-fonts&quot;</code>
+              Import the font once in the root layout: <code>import &quot;@/lib/ma-fonts&quot;</code>
             </li>
             <li>
               Add the colour lint to CI: <code>node scripts/check-brand-colours.mjs src</code>

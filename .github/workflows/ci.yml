@@ -21,19 +21,7 @@ jobs:
       - name: registry.json is up to date with registry/ma
         run: |
           node scripts/build-registry-json.mjs
-          git diff --exit-code registry.json src/app/theme-inline.generated.css
+          git diff --exit-code registry.json COMPONENTS.md src/app/theme-inline.generated.css
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
-
-  image:
-    needs: check
-    permissions:
-      contents: read
-      packages: write
-      id-token: write
-    # Update this SHA once central-platform-argocd's scaffold is merged to main.
-    uses: monashautomation/central-platform-argocd/.github/workflows/build-image.yml@7e197e34c7725ae802d50609941dd0f4d5c1e57b
-    with:
-      app: ma-ui
-    secrets: inherit
