@@ -1,19 +1,21 @@
 # MA-App-UI — agent rules
 
-Shared MA theme + components, installed into apps as source (see README).
+`@monashautomation/ui`: the shared MA theme + components, consumed by apps as a package (see README).
 
 ## Using it from an app
 
-- Apps made from MA-App-Template already have everything; check `src/components/` there first.
-- What exists and what each file exports: `COMPONENTS.md`. Prefer these over writing new UI.
-- Add/update in an app: `node scripts/add.mjs <app-dir> <item...> [--overwrite]` (needs `pnpm install` here once). Don't hand-copy files: the script rewrites imports and merges the theme.
+- Import from the package: `import { Button } from "@monashautomation/ui/button"`. What exists and what each module exports: `COMPONENTS.md`. Prefer these over writing new UI.
+- Never copy component files into an app. Missing something? Add it here, release, bump the app.
+- The app's global CSS imports `@monashautomation/ui/theme.css` once; Next.js apps list the package in `transpilePackages`.
 
 ## Changing components here
 
-- Edit `registry/ma/**` only; `registry.json`, `COMPONENTS.md`, `public/r/` and `*.generated.css` are generated (`pnpm registry:build`).
-- Internal imports use `@/registry/ma/<kind>/<name>`.
-- Colours: only tokens from `registry/ma/theme/tokens.css`. `pnpm lint` runs the brand colour check; it must pass.
+- Edit `lib/**` only; `lib/theme-inline.css` and `COMPONENTS.md` are generated (`pnpm generate`).
+- One file per component, flat in `lib/`. Internal imports are relative (`./button`, `./utils`). New file → it is importable as `@monashautomation/ui/<name>` with no other wiring; add a line to `DESCRIPTIONS` in `scripts/generate.mjs`.
+- Colours: only tokens from `lib/tokens.css`. `pnpm lint` runs the brand colour check; it must pass.
 - Interactive components (Radix, hooks, context) start with `"use client"`.
-- Keep components presentational: no fetching, no auth. Apps pass data and actions in.
+- Keep components presentational: no fetching, no auth, no `next/*` imports. Apps pass data and actions in.
+- Anything that scrolls sideways must not widen its parent (see `section-nav`, `copy-field`).
 - Visual change: check the showcase (`pnpm dev`) in light, dark and at 360 px wide.
-- Before finishing: `pnpm lint && pnpm typecheck && pnpm build`.
+- Changing or removing an export breaks apps: bump the version accordingly (README, Releasing).
+- Before finishing: `pnpm generate && pnpm lint && pnpm typecheck && pnpm build`.

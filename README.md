@@ -1,43 +1,71 @@
 # MA App UI
 
-Monash Automation's shared theme and components. Apps get them as **source code**
-(shadcn style), so each app owns its copy and nothing has to be upgraded in lockstep.
-
-Give people (or an AI tool) two repos: **MA-App-Template** to start an app, and this
-one for the components. Apps made from the template already contain everything here;
-this repo is for updating components, adding new ones, or bringing them into an
-older app.
+`@monashautomation/ui`: Monash Automation's shared theme and components. It is the
+framework for how MA apps look. Apps depend on it as a package, so there is one
+copy of every component and a design change reaches an app by bumping a version.
 
 - What exists: [`COMPONENTS.md`](COMPONENTS.md) (generated)
-- See them: `pnpm install && pnpm dev`, then http://localhost:3000 (light/dark, phone widths)
+- See it: `pnpm install && pnpm dev`, then http://localhost:3000 (light/dark, phone widths)
 
-## Add components to an app
+## Use it in an app
 
-```bash
-git clone https://github.com/monashautomation/MA-App-UI && cd MA-App-UI && pnpm install
-node scripts/add.mjs ../my-app button dialog app-shell   # named items
-node scripts/add.mjs ../my-app                           # everything (ma-all)
-node scripts/add.mjs ../my-app button --overwrite        # update an existing copy
-```
+Apps made from **MA-App-Template** already have all of this.
 
-The app needs a shadcn `components.json` (the template has one; otherwise run
-`npx shadcn@latest init` in the app). The script builds the registry, serves it on a
-temporary local port and runs the shadcn CLI, which copies the files, rewrites imports
-to the app's paths, installs npm dependencies and merges the theme into the app's CSS.
+1. **Depend on it.**
 
-Then, if the theme was added: `import "@/lib/ma-fonts";` once in the root layout, and
-`node scripts/check-brand-colours.mjs src` in the app's CI.
+   ```jsonc
+   // package.json
+   "dependencies": { "@monashautomation/ui": "^0.2.0" }
+   ```
+
+   ```ini
+   # .npmrc — the package is on GitHub Packages
+   @monashautomation:registry=https://npm.pkg.github.com
+   ```
+
+   Until a version is published, pin a commit instead:
+   `"@monashautomation/ui": "git+https://github.com/monashautomation/MA-App-UI.git#<commit>"`.
+
+2. **Import the theme once**, in the app's global stylesheet, after Tailwind:
+
+   ```css
+   @import "tailwindcss";
+   @import "@monashautomation/ui/theme.css";
+   ```
+
+   That brings the brand tokens (light and dark), the Blinker typeface, the Tailwind
+   colour names (`bg-primary`, `text-muted-foreground`…) and makes Tailwind scan the
+   package's components.
+
+3. **Let the bundler compile it.** The package ships TypeScript source. In Next.js:
+
+   ```ts
+   // next.config.ts
+   transpilePackages: ["@monashautomation/ui"],
+   ```
+
+4. **Import components** each from its own path:
+
+   ```tsx
+   import { AppShell } from "@monashautomation/ui/app-shell";
+   import { Button } from "@monashautomation/ui/button";
+   import { cn } from "@monashautomation/ui/utils";
+   ```
+
+5. **Lint colours in CI:** `ma-brand-lint src` fails on raw palette classes
+   (`bg-red-500`, `text-white`) or hex colours outside the theme.
+
+Need something that isn't here? Add it to this repo so every app gets it, rather
+than building it in one app.
 
 ## What's in it
 
-| Item         | What                                                                                                                                                                                                                                                                                                              |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ma-theme`   | Brand tokens (Brand Guidebook v1.0): Onyx / Platinum / Automation Blue accent, program, status, sidebar and chart colours. Light by default; dark follows the OS, or force with `class="dark"` / `class="light"` on `<html>`.                                                                                     |
-| `ma-fonts`   | Self-hosted Blinker 400/600/700 (Fontsource, SIL OFL).                                                                                                                                                                                                                                                            |
-| Primitives   | alert, alert-dialog, badge, breadcrumb, button, card, chart, checkbox, command, dialog, dropdown-menu, form, hover-card, input, label, popover, scroll-area, select, separator, sheet, sidebar, skeleton, sonner (toasts), switch, table, tabs, textarea, tooltip. From inventory-system, every colour on tokens. |
-| Blocks       | `app-shell`, `section-nav`, `ma-logo`, `page-header`, `section-card`, `status-badge`, `empty-state`, `outage-banner`, `sign-in-card`, `program-tag`, `meter`, `copy-field`, `choice-card`.                                                                                                                        |
-| `brand-lint` | `scripts/check-brand-colours.mjs`: fails on raw palette classes (`bg-red-500`, `text-white`) or hex outside token files.                                                                                                                                                                                          |
-| `ma-all`     | All of the above.                                                                                                                                                                                                                                                                                                 |
+|                 |                                                                                                                                                                                                                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Theme           | Brand tokens (Brand Guidebook v1.0): Onyx / Platinum / Automation Blue accent, program, status, sidebar and chart colours. Light by default; dark follows the OS, or force with `class="dark"` / `class="light"` on `<html>`. Blinker 400/600/700, self-hosted (Fontsource, SIL OFL). |
+| Primitives      | alert, alert-dialog, badge, breadcrumb, button, card, chart, checkbox, command, dialog, dropdown-menu, form, hover-card, input, label, popover, scroll-area, select, separator, sheet, sidebar, skeleton, sonner (toasts), switch, table, tabs, textarea, tooltip.                    |
+| Blocks          | `app-shell`, `section-nav`, `ma-logo`, `page-header`, `section-card`, `status-badge`, `empty-state`, `outage-banner`, `sign-in-card`, `program-tag`, `meter`, `copy-field`, `choice-card`.                                                                                            |
+| `ma-brand-lint` | Command that fails on colours that bypass the theme.                                                                                                                                                                                                                                  |
 
 ## Brand rules the components follow
 
@@ -52,12 +80,22 @@ Full guidelines: central-platform-argocd `docs/brand/BRAND.md`.
 ## Working on components
 
 ```bash
-pnpm dev            # showcase
-pnpm build          # regenerate registry.json + COMPONENTS.md, build public/r, build the showcase
+pnpm dev            # showcase (it imports the package exactly as an app does)
+pnpm generate       # regenerate lib/theme-inline.css and COMPONENTS.md
 pnpm lint           # biome + brand colour check
+pnpm typecheck && pnpm build
 ```
 
-- Components live in `registry/ma/{ui,blocks,lib,hooks}`; import each other as `@/registry/ma/...`.
-- `registry.json`, `COMPONENTS.md` and `src/app/theme-inline.generated.css` are generated by `scripts/build-registry-json.mjs`; CI fails if they're stale.
-- Colours live only in `registry/ma/theme/tokens.css`.
-- After a change, push it to apps with `node scripts/add.mjs <app> <item> --overwrite` and review the diff there.
+- Everything apps get is in `lib/`: one file per component, flat, importing each
+  other relatively (`./button`). The showcase in `src/` is not published.
+- Colours live only in `lib/tokens.css`. `lib/theme-inline.css` and
+  `COMPONENTS.md` are generated; CI fails if they're stale.
+- Components are presentational: no fetching, no auth, no framework imports
+  (plain `<a>`, not a router link), so they work in any React app.
+
+## Releasing
+
+Bump `version` in `package.json`, merge, then tag `vX.Y.Z`. The release workflow
+publishes to GitHub Packages. Apps pick it up by bumping their dependency.
+Treat a visual change that could surprise an app as a minor version, a removed
+or renamed export as a major one.

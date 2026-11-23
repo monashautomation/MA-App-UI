@@ -1,0 +1,34 @@
+/* Monash Automation theme: the one stylesheet an app imports.
+ *
+ *   @import "tailwindcss";
+ *   @import "@monashautomation/ui/theme.css";
+ *
+ * It brings the brand tokens (light and dark), the Blinker typeface, the
+ * Tailwind colour mapping (bg-primary, text-muted-foreground, ...) and tells
+ * Tailwind to scan this package's components for class names.
+ * Colours live only in tokens.css; theme-inline.css is generated from it.
+ */
+@import "tw-animate-css";
+@import "@fontsource/blinker/400.css";
+@import "@fontsource/blinker/600.css";
+@import "@fontsource/blinker/700.css";
+@import "./tokens.css";
+@import "./theme-inline.css";
+
+@source "./";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+  a {
+    color: var(--link);
+  }
+}

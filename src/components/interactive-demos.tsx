@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import { toast } from "sonner";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,16 +10,18 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/registry/ma/ui/alert-dialog";
-import { Button } from "@/registry/ma/ui/button";
-import { Checkbox } from "@/registry/ma/ui/checkbox";
-import { Input } from "@/registry/ma/ui/input";
-import { Label } from "@/registry/ma/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/ma/ui/select";
-import { Toaster } from "@/registry/ma/ui/sonner";
-import { Switch } from "@/registry/ma/ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ma/ui/tabs";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/ma/ui/tooltip";
+} from "@monashautomation/ui/alert-dialog";
+import { Button } from "@monashautomation/ui/button";
+import { Checkbox } from "@monashautomation/ui/checkbox";
+import { Input } from "@monashautomation/ui/input";
+import { Label } from "@monashautomation/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@monashautomation/ui/select";
+import { Toaster } from "@monashautomation/ui/sonner";
+import { Switch } from "@monashautomation/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@monashautomation/ui/tabs";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@monashautomation/ui/tooltip";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export function FormDemo() {
   const [notify, setNotify] = useState(true);

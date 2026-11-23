@@ -1,0 +1,29 @@
+name: release
+
+# Tag vX.Y.Z (matching package.json's version) to publish @monashautomation/ui
+# to GitHub Packages.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, registry-url: "https://npm.pkg.github.com" }
+      - run: pnpm install --frozen-lockfile
+      - name: tag matches package.json version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: pnpm generate && git diff --exit-code lib/theme-inline.css COMPONENTS.md
+      - run: pnpm lint && pnpm typecheck
+      - run: pnpm publish --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

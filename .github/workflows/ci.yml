@@ -18,10 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - name: registry.json is up to date with registry/ma
+      - name: generated files are up to date with lib/
         run: |
-          node scripts/build-registry-json.mjs
-          git diff --exit-code registry.json COMPONENTS.md src/app/theme-inline.generated.css
+          pnpm generate
+          git diff --exit-code lib/theme-inline.css COMPONENTS.md
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build

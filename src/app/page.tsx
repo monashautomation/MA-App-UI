@@ -1,25 +1,25 @@
+import { Alert, AlertDescription, AlertTitle } from "@monashautomation/ui/alert";
+import { AppShell } from "@monashautomation/ui/app-shell";
+import { Badge } from "@monashautomation/ui/badge";
+import { Button } from "@monashautomation/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@monashautomation/ui/card";
+import { ChoiceCard } from "@monashautomation/ui/choice-card";
+import { CopyField } from "@monashautomation/ui/copy-field";
+import { EmptyState } from "@monashautomation/ui/empty-state";
+import { MaLettermark, MaLogo } from "@monashautomation/ui/ma-logo";
+import { Meter } from "@monashautomation/ui/meter";
+import { OutageBanner } from "@monashautomation/ui/outage-banner";
+import { PageHeader } from "@monashautomation/ui/page-header";
+import { ProgramTag } from "@monashautomation/ui/program-tag";
+import { SectionCard } from "@monashautomation/ui/section-card";
+import { SectionNav } from "@monashautomation/ui/section-nav";
+import { SignInCard } from "@monashautomation/ui/sign-in-card";
+import { Skeleton } from "@monashautomation/ui/skeleton";
+import { StatusBadge } from "@monashautomation/ui/status-badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@monashautomation/ui/table";
 import { Boxes, Home, Inbox, Palette, Printer } from "lucide-react";
 import type { ReactNode } from "react";
 import { FormDemo, OverlayDemo, TabsDemo } from "@/components/interactive-demos";
-import { AppShell } from "@/registry/ma/blocks/app-shell";
-import { ChoiceCard } from "@/registry/ma/blocks/choice-card";
-import { CopyField } from "@/registry/ma/blocks/copy-field";
-import { EmptyState } from "@/registry/ma/blocks/empty-state";
-import { MaLettermark, MaLogo } from "@/registry/ma/blocks/ma-logo";
-import { Meter } from "@/registry/ma/blocks/meter";
-import { OutageBanner } from "@/registry/ma/blocks/outage-banner";
-import { PageHeader } from "@/registry/ma/blocks/page-header";
-import { ProgramTag } from "@/registry/ma/blocks/program-tag";
-import { SectionCard } from "@/registry/ma/blocks/section-card";
-import { SectionNav } from "@/registry/ma/blocks/section-nav";
-import { SignInCard } from "@/registry/ma/blocks/sign-in-card";
-import { StatusBadge } from "@/registry/ma/blocks/status-badge";
-import { Alert, AlertDescription, AlertTitle } from "@/registry/ma/ui/alert";
-import { Badge } from "@/registry/ma/ui/badge";
-import { Button } from "@/registry/ma/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/registry/ma/ui/card";
-import { Skeleton } from "@/registry/ma/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/ma/ui/table";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -69,25 +69,26 @@ export default function Showcase() {
         <Section id="start" title="Use it in an app">
           <ol className="list-decimal space-y-2 pl-5 text-sm [&_code]:[overflow-wrap:anywhere]">
             <li>
-              Apps made from <code>MA-App-Template</code> already have every component and the theme.
+              Apps made from <code>MA-App-Template</code> already depend on it.
             </li>
             <li>
-              To add or update components in another app, from a checkout of this repo (after{" "}
-              <code>pnpm install</code>):{" "}
+              In another app: add <code className="rounded bg-muted px-1.5 py-0.5">@monashautomation/ui</code>{" "}
+              as a dependency, then in the global stylesheet{" "}
               <code className="rounded bg-muted px-1.5 py-0.5">
-                node scripts/add.mjs ../my-app button dialog
+                @import &quot;@monashautomation/ui/theme.css&quot;;
+              </code>{" "}
+              after Tailwind. That brings the tokens, the font and the components&apos; styles.
+            </li>
+            <li>
+              Import what you need:{" "}
+              <code className="rounded bg-muted px-1.5 py-0.5">
+                import {"{ Button }"} from &quot;@monashautomation/ui/button&quot;
               </code>
+              . What exists: <code>COMPONENTS.md</code>.
             </li>
             <li>
-              Everything at once:{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5">node scripts/add.mjs ../my-app</code>. What
-              exists: <code>COMPONENTS.md</code>.
-            </li>
-            <li>
-              Import the font once in the root layout: <code>import &quot;@/lib/ma-fonts&quot;</code>
-            </li>
-            <li>
-              Add the colour lint to CI: <code>node scripts/check-brand-colours.mjs src</code>
+              Add the colour lint to CI:{" "}
+              <code className="rounded bg-muted px-1.5 py-0.5">ma-brand-lint src</code>
             </li>
           </ol>
         </Section>
