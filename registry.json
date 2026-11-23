@@ -708,6 +708,39 @@
       ]
     },
     {
+      "name": "choice-card",
+      "type": "registry:component",
+      "title": "choice-card",
+      "description": "Selectable option card (toggle button) for picking one of a few visible choices.",
+      "registryDependencies": [
+        "@ma/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ma/blocks/choice-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "copy-field",
+      "type": "registry:component",
+      "title": "copy-field",
+      "description": "Read-only value with a copy button (commands, addresses).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ma/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ma/blocks/copy-field.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "empty-state",
       "type": "registry:component",
       "title": "empty-state",
@@ -727,6 +760,21 @@
       "files": [
         {
           "path": "registry/ma/blocks/ma-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:component",
+      "title": "meter",
+      "description": "Thin usage bar (quota, capacity, load) with caption; red past a threshold.",
+      "registryDependencies": [
+        "@ma/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ma/blocks/meter.tsx",
           "type": "registry:component"
         }
       ]
@@ -772,6 +820,37 @@
       "files": [
         {
           "path": "registry/ma/blocks/program-tag.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "section-card",
+      "type": "registry:component",
+      "title": "section-card",
+      "description": "Titled page section: heading, actions on the right, content.",
+      "registryDependencies": [
+        "@ma/card",
+        "@ma/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ma/blocks/section-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "section-nav",
+      "type": "registry:component",
+      "title": "section-nav",
+      "description": "Second-level nav row under the AppShell; scrolls sideways on phones.",
+      "registryDependencies": [
+        "@ma/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ma/blocks/section-nav.tsx",
           "type": "registry:component"
         }
       ]
@@ -896,11 +975,16 @@
         "@ma/textarea",
         "@ma/tooltip",
         "@ma/app-shell",
+        "@ma/choice-card",
+        "@ma/copy-field",
         "@ma/empty-state",
         "@ma/ma-logo",
+        "@ma/meter",
         "@ma/outage-banner",
         "@ma/page-header",
         "@ma/program-tag",
+        "@ma/section-card",
+        "@ma/section-nav",
         "@ma/sign-in-card",
         "@ma/status-badge",
         "@ma/ma-fonts",

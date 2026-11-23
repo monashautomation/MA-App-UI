@@ -24,6 +24,11 @@ const DESCRIPTIONS = {
   "outage-banner": "Site-wide outage/maintenance notice.",
   "sign-in-card": "Signed-out landing card with the MA lettermark.",
   "program-tag": "Program identity tag (Robotics, Manufacturing, Sustainability, Medtech).",
+  meter: "Thin usage bar (quota, capacity, load) with caption; red past a threshold.",
+  "copy-field": "Read-only value with a copy button (commands, addresses).",
+  "section-nav": "Second-level nav row under the AppShell; scrolls sideways on phones.",
+  "choice-card": "Selectable option card (toggle button) for picking one of a few visible choices.",
+  "section-card": "Titled page section: heading, actions on the right, content.",
   "ma-fonts": "Self-hosted Blinker (400/600/700). Import once in the root layout.",
 };
 

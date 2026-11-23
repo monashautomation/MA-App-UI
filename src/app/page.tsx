@@ -2,11 +2,16 @@ import { Boxes, Home, Inbox, Palette, Printer } from "lucide-react";
 import type { ReactNode } from "react";
 import { FormDemo, OverlayDemo, TabsDemo } from "@/components/interactive-demos";
 import { AppShell } from "@/registry/ma/blocks/app-shell";
+import { ChoiceCard } from "@/registry/ma/blocks/choice-card";
+import { CopyField } from "@/registry/ma/blocks/copy-field";
 import { EmptyState } from "@/registry/ma/blocks/empty-state";
 import { MaLettermark, MaLogo } from "@/registry/ma/blocks/ma-logo";
+import { Meter } from "@/registry/ma/blocks/meter";
 import { OutageBanner } from "@/registry/ma/blocks/outage-banner";
 import { PageHeader } from "@/registry/ma/blocks/page-header";
 import { ProgramTag } from "@/registry/ma/blocks/program-tag";
+import { SectionCard } from "@/registry/ma/blocks/section-card";
+import { SectionNav } from "@/registry/ma/blocks/section-nav";
 import { SignInCard } from "@/registry/ma/blocks/sign-in-card";
 import { StatusBadge } from "@/registry/ma/blocks/status-badge";
 import { Alert, AlertDescription, AlertTitle } from "@/registry/ma/ui/alert";
@@ -163,6 +168,47 @@ export default function Showcase() {
                 Alerts use neutral surfaces; colour comes from the status they carry.
               </AlertDescription>
             </Alert>
+          </div>
+        </Section>
+
+        <Section id="sections" title="Sections, choices and usage">
+          <SectionNav
+            label="Example area"
+            items={[
+              { label: "Overview", href: "#sections", active: true },
+              { label: "Approvals", href: "#sections", badge: <Badge variant="warning">2</Badge> },
+              { label: "Machines", href: "#sections" },
+              { label: "Image library", href: "#sections" },
+              { label: "Network & services", href: "#sections" },
+              { label: "Audit log", href: "#sections" },
+            ]}
+          />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <SectionCard title="Connect" actions={<Button variant="outline">Open console</Button>}>
+              <div className="grid gap-3">
+                <CopyField value="ssh ubuntu@wiki.netbird.selfhosted" label="Copy SSH command" />
+                <CopyField value="a-very-long-value-that-scrolls-instead-of-wrapping-on-a-narrow-phone-screen.example.monashautomation.com:8443" />
+              </div>
+            </SectionCard>
+            <SectionCard title="Usage">
+              <div className="grid gap-4">
+                <Meter label="vCPUs" detail="2 / 8" value={2} max={8} />
+                <Meter label="Memory" detail="15 / 16 GB" value={15} max={16} />
+                <Meter label="pve1" detail="RAM 40%" value={40} max={100} tone="success" />
+              </div>
+            </SectionCard>
+          </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            <ChoiceCard selected title="Ubuntu 24.04" description="Boots in seconds with your SSH key.">
+              <Badge variant="secondary">Linux</Badge>
+            </ChoiceCard>
+            <ChoiceCard selected={false} title="Debian 12" description="Minimal cloud image." />
+            <ChoiceCard
+              selected={false}
+              disabled
+              title="Windows 11"
+              description="Not available on this cluster."
+            />
           </div>
         </Section>
 

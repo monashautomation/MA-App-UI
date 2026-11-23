@@ -35,11 +35,16 @@ Install into an app: `node scripts/add.mjs <app-dir> <name...>` (see README). Ap
 | `textarea` | ui | `Textarea` |  |
 | `tooltip` | ui | `Tooltip`, `TooltipContent`, `TooltipProvider`, `TooltipTrigger` |  |
 | `app-shell` | component | `AppNavItem`, `AppShell` | MA app frame: logo, app name, nav (bottom bar on phones), All apps link, user slot. |
+| `choice-card` | component | `ChoiceCard` | Selectable option card (toggle button) for picking one of a few visible choices. |
+| `copy-field` | component | `CopyField` | Read-only value with a copy button (commands, addresses). |
 | `empty-state` | component | `EmptyState` | Empty list/page state with one next step. |
 | `ma-logo` | component | `MaLogo`, `MaLettermark` | Official Monash Automation logo and lettermark as SVG components (light/dark aware). |
+| `meter` | component | `Meter` | Thin usage bar (quota, capacity, load) with caption; red past a threshold. |
 | `outage-banner` | component | `OutageBanner` | Site-wide outage/maintenance notice. |
 | `page-header` | component | `PageHeader` | Page title, description and one primary action. |
 | `program-tag` | component | `Program`, `ProgramTag` | Program identity tag (Robotics, Manufacturing, Sustainability, Medtech). |
+| `section-card` | component | `SectionCard` | Titled page section: heading, actions on the right, content. |
+| `section-nav` | component | `SectionNavItem`, `SectionNav` | Second-level nav row under the AppShell; scrolls sideways on phones. |
 | `sign-in-card` | component | `SignInCard` | Signed-out landing card with the MA lettermark. |
 | `status-badge` | component | `StatusTone`, `StatusBadge` | Status badge with meaning-only colours (success, warning, info, danger, neutral). |
 | `ma-fonts` | lib |  | Self-hosted Blinker (400/600/700). Import once in the root layout. |
