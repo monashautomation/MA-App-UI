@@ -1,6 +1,6 @@
 {
   "name": "@monashautomation/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Monash Automation's shared theme and UI components.",
   "type": "module",
   "packageManager": "pnpm@10.18.3",

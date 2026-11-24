@@ -15,6 +15,7 @@ import { SectionCard } from "@monashautomation/ui/section-card";
 import { SectionNav } from "@monashautomation/ui/section-nav";
 import { SignInCard } from "@monashautomation/ui/sign-in-card";
 import { Skeleton } from "@monashautomation/ui/skeleton";
+import { StatTile } from "@monashautomation/ui/stat-tile";
 import { StatusBadge } from "@monashautomation/ui/status-badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@monashautomation/ui/table";
 import { Boxes, Home, Inbox, Palette, Printer } from "lucide-react";
@@ -184,6 +185,16 @@ export default function Showcase() {
               { label: "Audit log", href: "#sections" },
             ]}
           />
+          <div className="mb-6 grid gap-3 sm:grid-cols-3">
+            <StatTile
+              icon={<Printer aria-hidden />}
+              label="Printers online"
+              value="7"
+              detail="of 9 in the lab"
+            />
+            <StatTile icon={<Inbox aria-hidden />} label="Waiting for approval" value="2" tone="warning" />
+            <StatTile label="Filament used this week" value="4.2 kg" detail="up from 3.1 kg" />
+          </div>
           <div className="grid gap-6 lg:grid-cols-2">
             <SectionCard title="Connect" actions={<Button variant="outline">Open console</Button>}>
               <div className="grid gap-3">

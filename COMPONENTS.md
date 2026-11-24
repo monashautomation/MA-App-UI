@@ -41,6 +41,7 @@ Import each from its own path, e.g. `import { Button } from "@monashautomation/u
 | `@monashautomation/ui/sign-in-card` | `SignInCard` | Signed-out landing card with the MA lettermark. |
 | `@monashautomation/ui/skeleton` | `Skeleton` |  |
 | `@monashautomation/ui/sonner` | `Toaster` |  |
+| `@monashautomation/ui/stat-tile` | `StatTile` | Headline number with label, context line and optional icon. |
 | `@monashautomation/ui/status-badge` | `StatusTone`, `StatusBadge` | Status badge with meaning-only colours (success, warning, info, danger, neutral). |
 | `@monashautomation/ui/switch` | `Switch` |  |
 | `@monashautomation/ui/table` | `Table`, `TableBody`, `TableCaption`, `TableCell`, `TableFooter`, `TableHead`, `TableHeader`, `TableRow` |  |

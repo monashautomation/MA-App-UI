@@ -17,6 +17,7 @@ const DESCRIPTIONS = {
   "outage-banner": "Site-wide outage/maintenance notice.",
   "sign-in-card": "Signed-out landing card with the MA lettermark.",
   "program-tag": "Program identity tag (Robotics, Manufacturing, Sustainability, Medtech).",
+  "stat-tile": "Headline number with label, context line and optional icon.",
   meter: "Thin usage bar (quota, capacity, load) with caption; red past a threshold.",
   "copy-field": "Read-only value with a copy button (commands, addresses).",
   "choice-card": "Selectable option card (toggle button) for picking one of a few visible choices.",
