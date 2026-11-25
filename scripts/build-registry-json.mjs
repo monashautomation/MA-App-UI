@@ -120,6 +120,23 @@ items.push({
   ],
 });
 items.push({
+  name: "ma-guidelines",
+  type: "registry:file",
+  title: "MA UX guidelines + ui-review skill",
+  description:
+    "docs/agents/ux.md (UX, accessibility, writing rules), the ui-review agent skill and scripts/ui-check.mjs (screenshots + axe). Re-install with --overwrite to update.",
+  devDependencies: ["playwright", "@axe-core/playwright"],
+  files: [
+    { path: join(ROOT, "guidelines/ux.md"), type: "registry:file", target: "~/docs/agents/ux.md" },
+    {
+      path: join(ROOT, "guidelines/ui-review.SKILL.md"),
+      type: "registry:file",
+      target: "~/.claude/skills/ui-review/SKILL.md",
+    },
+    { path: join(ROOT, "guidelines/ui-check.mjs"), type: "registry:file", target: "~/scripts/ui-check.mjs" },
+  ],
+});
+items.push({
   name: "ma-all",
   type: "registry:block",
   title: "Everything",
