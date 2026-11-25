@@ -8,7 +8,7 @@
       "!public/r",
       "!registry.json",
       "!src/app/theme-inline.generated.css",
-      "!COMPONENTS.md"
+      "!**/*.md"
     ]
   },
   "formatter": {
