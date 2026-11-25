@@ -1,6 +1,15 @@
-import { Boxes, Home, Inbox, Palette, Printer } from "lucide-react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { Boxes, Home, Inbox, Palette, PanelLeft, Printer } from "lucide-react";
 import type { ReactNode } from "react";
 import { FormDemo, OverlayDemo, TabsDemo } from "@/components/interactive-demos";
+import {
+  ChartDemo,
+  LayoutDemo,
+  MoreOverlaysDemo,
+  NavigationDemo,
+  ValidatedFormDemo,
+} from "@/components/more-demos";
 import { AppShell } from "@/registry/ma/blocks/app-shell";
 import { EmptyState } from "@/registry/ma/blocks/empty-state";
 import { MaLettermark, MaLogo } from "@/registry/ma/blocks/ma-logo";
@@ -25,6 +34,13 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
+// Read values from the theme file so the showcase can never disagree with it.
+const tokens = readFileSync(join(process.cwd(), "registry/ma/theme/tokens.css"), "utf8");
+const rootBlock = tokens.slice(tokens.indexOf(":root {"), tokens.indexOf("}", tokens.indexOf(":root {")));
+function tokenValue(varName: string): string {
+  return rootBlock.match(new RegExp(`${varName}:\\s*([^;]+);`))?.[1]?.trim() ?? "";
+}
+
 function Swatch({ name, varName }: { name: string; varName: string }) {
   return (
     <div className="flex items-center gap-3">
@@ -33,6 +49,8 @@ function Swatch({ name, varName }: { name: string; varName: string }) {
         <span className="font-semibold">{name}</span>
         <br />
         <code className="text-muted-foreground">{varName}</code>
+        <br />
+        <code className="text-muted-foreground uppercase">{tokenValue(varName)}</code>
       </span>
     </div>
   );
@@ -47,6 +65,7 @@ export default function Showcase() {
         { label: "Colours", href: "#colours", icon: <Palette className="size-4" /> },
         { label: "Blocks", href: "#blocks", icon: <Boxes className="size-4" /> },
         { label: "Data", href: "#data", icon: <Printer className="size-4" /> },
+        { label: "Sidebar", href: "/sidebar", icon: <PanelLeft className="size-4" /> },
       ]}
       banner={<OutageBanner message="Example: Bambuddy is under maintenance until 6 pm." href="#" />}
     >
@@ -60,7 +79,7 @@ export default function Showcase() {
         }
       />
 
-      <div className="grid gap-6">
+      <div className="grid grid-cols-1 gap-6">
         <Section id="start" title="Use it in an app">
           <ol className="list-decimal space-y-2 pl-5 text-sm [&_code]:[overflow-wrap:anywhere]">
             <li>
@@ -96,19 +115,50 @@ export default function Showcase() {
             <Swatch name="Card" varName="--card" />
             <Swatch name="Link" varName="--link" />
           </div>
-          <div className="mt-6 flex flex-wrap gap-2">
+          <h3 className="mt-6 text-sm font-semibold">Program colours (identity only, never status)</h3>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Swatch name="Smart Systems & Robotics" varName="--ma-program-robotics" />
+            <Swatch name="Manufacturing" varName="--ma-program-manufacturing" />
+            <Swatch name="Sustainability" varName="--ma-program-sustainability" />
+            <Swatch name="Medtech" varName="--ma-program-medtech" />
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
             <ProgramTag program="robotics" />
             <ProgramTag program="manufacturing" />
             <ProgramTag program="sustainability" />
             <ProgramTag program="medtech" />
           </div>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <h3 className="mt-6 text-sm font-semibold">
+            Status (meaning only; red only when someone must act)
+          </h3>
+          <div className="mt-3 flex flex-wrap gap-2">
             <StatusBadge tone="success">Returned</StatusBadge>
             <StatusBadge tone="info">On loan</StatusBadge>
             <StatusBadge tone="warning">Due tomorrow</StatusBadge>
             <StatusBadge tone="danger">Overdue</StatusBadge>
             <StatusBadge tone="neutral">Archived</StatusBadge>
           </div>
+        </Section>
+
+        <Section id="typography" title="Typography">
+          <div className="grid gap-3">
+            <p className="text-3xl font-bold tracking-tight">Page title · Blinker Bold 30</p>
+            <p className="text-xl font-semibold">Section heading · Blinker SemiBold 20</p>
+            <p className="text-base">
+              Body text · Blinker Regular 16. Plain, short, active: “You’ve borrowed 3 items. Return them by
+              Friday.”
+            </p>
+            <p className="text-sm text-muted-foreground">Secondary text · 14, muted foreground</p>
+            <p className="text-sm font-semibold">Label · 14 SemiBold</p>
+            <p className="tabular-nums">Numbers in tables use tabular figures: 1,240.50 · 12 · 3</p>
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Fallback: Source Sans 3. Excon is for the stacked logo only. Sentence case everywhere.
+          </p>
+        </Section>
+
+        <Section id="navigation" title="Navigation">
+          <NavigationDemo />
         </Section>
 
         <Section id="buttons" title="Buttons and badges">
@@ -133,12 +183,19 @@ export default function Showcase() {
 
         <Section id="forms" title="Forms">
           <FormDemo />
+          <h3 className="mt-8 mb-3 text-sm font-semibold">
+            Validation: errors next to the field, saying how to fix it (submit it empty)
+          </h3>
+          <ValidatedFormDemo />
         </Section>
 
         <Section id="overlays" title="Dialogs, toasts, tooltips, tabs">
           <OverlayDemo />
           <div className="mt-6">
             <TabsDemo />
+          </div>
+          <div className="mt-6">
+            <MoreOverlaysDemo />
           </div>
         </Section>
 
@@ -164,6 +221,17 @@ export default function Showcase() {
               </AlertDescription>
             </Alert>
           </div>
+        </Section>
+
+        <Section id="charts" title="Charts">
+          <ChartDemo />
+          <p className="mt-2 text-sm text-muted-foreground">
+            Chart colours come from --chart-1 … --chart-5 (darker in light mode for contrast).
+          </p>
+        </Section>
+
+        <Section id="layout" title="Layout helpers">
+          <LayoutDemo />
         </Section>
 
         <Section id="data" title="Data">
