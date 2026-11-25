@@ -16,7 +16,7 @@ description: Add or change a component, block or theme token in MA-App-UI so it 
    - `"use client"` first if it uses hooks, context or Radix.
    - Short doc comment: what it's for and the brand/UX rule it encodes.
 4. **Show it** in the showcase (`src/app/page.tsx` or `src/components/interactive-demos.tsx`) with realistic MA content (printers, loans, inductions), including an edge case (long name, empty list).
-5. **Build and check**: `pnpm registry:build && pnpm lint && pnpm typecheck && pnpm build`. Then `pnpm dev` and look at it in light, dark and 360 px; tab through it with the keyboard.
+5. **Build and check**: `pnpm registry:build && pnpm lint && pnpm typecheck && pnpm build`. Then `pnpm dev` and look at it in light, dark and 360 px; tab through it with the keyboard. Finally `pnpm screenshots` and commit `docs/screenshots/` (it fails if the phone view scrolls sideways).
 6. **Self-review.** Re-read the diff and answer: what breaks with long text, no data, dark mode, keyboard only, screen reader, slow network? Fix, then repeat once.
 7. **Try it in an app**: `node scripts/add.mjs ../MA-App-Template <name> --overwrite`, then `pnpm typecheck && pnpm build` there. Revert the app afterwards unless updating it is part of the task.
 8. In the PR, say which apps should pull the change (`add.mjs … --overwrite`).

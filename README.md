@@ -11,6 +11,63 @@ older app.
 - What exists: [`COMPONENTS.md`](COMPONENTS.md) (generated)
 - See them: `pnpm install && pnpm dev`, then http://localhost:3000 (light/dark, phone widths)
 
+## Design choices
+
+Everything here follows the Brand Identity Guidebook v1.0 (central-platform-argocd
+`docs/brand/BRAND.md`) plus web rules for apps. The full UX rules are in
+[`registry/ma/guidelines/ux.md`](registry/ma/guidelines/ux.md).
+
+| Choice | Why |
+|---|---|
+| **Automation Blue `#1393FF` is the only accent**: primary button, focus ring, active nav, links (`#0A6FD1` for link text) | Guidebook: Blue is the accent. One accent keeps the next action obvious. |
+| **Text on Blue is Onyx `#231F20`, not white** | White on `#1393FF` is 3.2:1 and fails WCAG AA; Onyx is 5.2:1. |
+| **Platinum `#F5F5F7` page, white cards (light); `#1A1718` page, `#262223` cards (dark)** | Guidebook neutrals; cards lift content without borders everywhere. |
+| **Dark mode follows the OS**, `class="dark"`/`"light"` forces it | Lab screens and phones differ; members shouldn't have to choose. |
+| **Program colours are identity only** (Robotics `#FFC759`, Manufacturing `#623CEA`, Sustainability `#03CEA4`, Medtech `#FF5A5F`) | Guidebook. Using them for status would make purple or red mean two things. |
+| **Status colours mean something**: success, info (normal), warning, danger (needs action), neutral | Red only when someone must act; status always has a text label, never colour alone. |
+| **Blinker** for everything, Source Sans 3 fallback; **Excon only in the logo** | Guidebook typefaces. Excon's licence forbids redistributing the font files. |
+| **One primary button per view**; risky actions use outline red, solid red only on the final confirm | Makes the expected path obvious and destructive ones deliberate. |
+| **Sentence case, Australian English, verb buttons** ("Return item", "Approve order") | Plain, short, active voice (guidebook voice), and buttons say what happens. |
+| **Logo never recoloured**: its dark part switches between the official Black & Blue and White & Blue variants | Guidebook: never modify the logo. |
+| **Radius 10 px** base; 44 px touch targets in the shell | Matches inventory-system's reviewed design; WCAG target size. |
+| **Top nav by default** (bottom bar on phones, labels always visible); sidebar only for apps with many sections | Fewer clicks for most apps; icon-only nav is hard to learn. |
+| **Every list has loading, empty and error states** | No dead ends; members always know what to do next. |
+
+## Gallery
+
+Generated with `pnpm screenshots` (from the showcase in this repo). Regenerate and commit
+them whenever a component changes.
+
+**Whole page:** [light](docs/screenshots/overview-light.png) · [dark](docs/screenshots/overview-dark.png)
+
+| | Light | Dark |
+|---|---|---|
+| **Colours**<br>Brand palette, program colours (identity) and status colours (meaning). Codes are read from `tokens.css`. | ![Colours, light](docs/screenshots/colours-light.png) | ![Colours, dark](docs/screenshots/colours-dark.png) |
+| **Typography**<br>Blinker 400/600/700, sentence case, tabular figures for numbers. | ![Typography, light](docs/screenshots/typography-light.png) | ![Typography, dark](docs/screenshots/typography-dark.png) |
+| **Navigation**<br>Breadcrumbs, menus (`…` when more input follows), sheets for filters. | ![Navigation, light](docs/screenshots/navigation-light.png) | ![Navigation, dark](docs/screenshots/navigation-dark.png) |
+| **Buttons and badges**<br>One primary (Blue) action per view; text on Blue is Onyx; outline red for risky actions. | ![Buttons and badges, light](docs/screenshots/buttons-light.png) | ![Buttons and badges, dark](docs/screenshots/buttons-dark.png) |
+| **Forms**<br>Visible labels, example placeholders, switches and checkboxes sharing one hit target. | ![Forms, light](docs/screenshots/forms-light.png) | ![Forms, dark](docs/screenshots/forms-dark.png) |
+| **Dialogs, toasts, tooltips, popovers, command palette**<br> | ![Dialogs, toasts, tooltips, popovers, command palette, light](docs/screenshots/overlays-light.png) | ![Dialogs, toasts, tooltips, popovers, command palette, dark](docs/screenshots/overlays-dark.png) |
+| **MA blocks**<br>Empty state with one next step, sign-in card, official logo and lettermark, alerts. | ![MA blocks, light](docs/screenshots/blocks-light.png) | ![MA blocks, dark](docs/screenshots/blocks-dark.png) |
+| **Charts**<br>Series colours from `--chart-*`, darker in light mode for contrast. | ![Charts, light](docs/screenshots/charts-light.png) | ![Charts, dark](docs/screenshots/charts-dark.png) |
+| **Layout helpers**<br>Separators and scroll areas. | ![Layout helpers, light](docs/screenshots/layout-light.png) | ![Layout helpers, dark](docs/screenshots/layout-dark.png) |
+| **Data**<br>Tables with status badges and tabular numbers; skeletons while loading. | ![Data, light](docs/screenshots/data-light.png) | ![Data, dark](docs/screenshots/data-dark.png) |
+| **Sidebar layout**<br>For apps with many sections. | ![Sidebar, light](docs/screenshots/sidebar-light.png) | ![Sidebar, dark](docs/screenshots/sidebar-dark.png) |
+
+**Open states**
+
+| Confirm dialog | Confirm dialog (dark) | Menu |
+|---|---|---|
+| ![Confirm dialog](docs/screenshots/open-dialog.png) | ![Confirm dialog, dark](docs/screenshots/open-dialog-dark.png) | ![Menu open](docs/screenshots/open-dropdown.png) |
+| **Filter sheet** | **Popover + toast** | **Form errors** |
+| ![Sheet open](docs/screenshots/open-sheet.png) | ![Popover and toast](docs/screenshots/open-popover-and-toast.png) | ![Form errors](docs/screenshots/form-errors.png) |
+
+**Phone (360 px)**
+
+| Light | Dark | Sidebar |
+|---|---|---|
+| ![Phone, light](docs/screenshots/phone-light.png) | ![Phone, dark](docs/screenshots/phone-dark.png) | ![Phone sidebar](docs/screenshots/phone-sidebar.png) |
+
 ## Add components to an app
 
 ```bash
@@ -54,10 +111,12 @@ Full guidelines: central-platform-argocd `docs/brand/BRAND.md`.
 ```bash
 pnpm dev            # showcase
 pnpm build          # regenerate registry.json + COMPONENTS.md, build public/r, build the showcase
+pnpm screenshots    # rebuild and regenerate docs/screenshots/ for the README (fails on sideways scroll at 360 px)
 pnpm lint           # biome + brand colour check
 ```
 
 - Components live in `registry/ma/{ui,blocks,lib,hooks}`; import each other as `@/registry/ma/...`.
 - `registry.json`, `COMPONENTS.md` and `src/app/theme-inline.generated.css` are generated by `scripts/build-registry-json.mjs`; CI fails if they're stale.
 - Colours live only in `registry/ma/theme/tokens.css`.
+- After a visual change, run `pnpm screenshots` and commit `docs/screenshots/`.
 - After a change, push it to apps with `node scripts/add.mjs <app> <item> --overwrite` and review the diff there.

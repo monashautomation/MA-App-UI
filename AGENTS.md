@@ -21,7 +21,7 @@ source code. Read `README.md` for the why; this file is the rules.
 
 ## Before you finish
 1. `pnpm lint && pnpm typecheck && pnpm build` pass (lint includes the brand colour check).
-2. The showcase (`pnpm dev`) shows the change in light, dark and at 360 px; screenshot it.
+2. The showcase (`pnpm dev`) shows the change in light, dark and at 360 px. Then `pnpm screenshots` and commit `docs/screenshots/` so the README gallery stays current.
 3. Re-read your diff and list what could be wrong (accessibility, states, dark mode, long text); fix what you find.
 4. To check it in a real app: `node scripts/add.mjs <app> <item> --overwrite`, then typecheck/build that app.
 
