@@ -22,7 +22,7 @@ export function OutageBanner({
         "flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium",
         severity === "info" && "bg-info-bg text-info",
         severity === "warning" && "bg-warning-bg text-warning",
-        severity === "danger" && "bg-danger-bg text-destructive",
+        severity === "danger" && "bg-danger-bg text-danger",
       )}
     >
       <Icon className="size-4 shrink-0" aria-hidden />
