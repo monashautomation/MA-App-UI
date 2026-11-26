@@ -60,6 +60,7 @@ export default function Showcase() {
   return (
     <AppShell
       appName="UI"
+      helpHref="https://tickets.monashautomation.com"
       nav={[
         { label: "Home", href: "#start", icon: <Home className="size-4" />, active: true },
         { label: "Colours", href: "#colours", icon: <Palette className="size-4" /> },

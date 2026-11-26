@@ -1,4 +1,4 @@
-import { LayoutGrid } from "lucide-react";
+import { LayoutGrid, LifeBuoy } from "lucide-react";
 import type { ReactNode } from "react";
 import { MaLogo } from "@/registry/ma/blocks/ma-logo";
 import { cn } from "@/registry/ma/lib/utils";
@@ -15,6 +15,7 @@ export function AppShell({
   appName,
   appHref = "/",
   libraryUrl = "https://auth.monashautomation.com/if/user/#/library",
+  helpHref,
   nav = [],
   user,
   banner,
@@ -23,6 +24,8 @@ export function AppShell({
   appName: string;
   appHref?: string;
   libraryUrl?: string;
+  /** Help / "Report a problem" (e.g. a Tickets link). Same place on every page: WCAG 2.2 3.2.6. */
+  helpHref?: string;
   nav?: AppNavItem[];
   user?: ReactNode;
   /** e.g. <OutageBanner />, shown above the header */
@@ -57,6 +60,16 @@ export function AppShell({
             </nav>
           ) : null}
           <div className="ml-auto flex items-center gap-2">
+            {helpHref ? (
+              <a
+                href={helpHref}
+                className="inline-flex h-11 items-center gap-2 rounded-md px-3 text-sm text-foreground no-underline hover:bg-accent"
+              >
+                <LifeBuoy className="size-4" aria-hidden />
+                <span className="hidden sm:inline">Help</span>
+                <span className="sr-only sm:hidden">Help</span>
+              </a>
+            ) : null}
             <a
               href={libraryUrl}
               className="inline-flex h-11 items-center gap-2 rounded-md px-3 text-sm text-foreground no-underline hover:bg-accent"

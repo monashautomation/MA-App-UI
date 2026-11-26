@@ -1,7 +1,6 @@
 "use client";
 
 import { ChevronDown, Menu, Printer } from "lucide-react";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
 import {
@@ -179,8 +178,6 @@ export function ValidatedFormDemo() {
 }
 
 export function MoreOverlaysDemo() {
-  // Controlled with nothing selected, so cmdk doesn't scroll the page to its first item on load.
-  const [selected, setSelected] = useState("");
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="flex flex-wrap items-start gap-3">
@@ -212,19 +209,19 @@ export function MoreOverlaysDemo() {
           </HoverCardContent>
         </HoverCard>
       </div>
-      <Command
-        className="rounded-lg border border-border"
-        data-demo="command"
-        value={selected}
-        onValueChange={setSelected}
-      >
+      <Command className="rounded-lg border border-border" data-demo="command">
         <CommandInput placeholder="Search apps and actions…" />
-        <CommandList>
+        <CommandList className="max-h-44">
           <CommandEmpty>Nothing matches.</CommandEmpty>
           <CommandGroup heading="Apps">
             <CommandItem>Inventory</CommandItem>
             <CommandItem>Tickets</CommandItem>
             <CommandItem>Ledger</CommandItem>
+            <CommandItem>Directory</CommandItem>
+            <CommandItem>Skills</CommandItem>
+            <CommandItem>Printing</CommandItem>
+            <CommandItem>CRM</CommandItem>
+            <CommandItem>Bambuddy</CommandItem>
           </CommandGroup>
           <CommandGroup heading="Actions">
             <CommandItem>
