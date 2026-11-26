@@ -10,7 +10,7 @@ Apps also use it as their favicon (`src/app/icon.svg` in Next.js).
 
 | | Icon | File | App(s) | Idea |
 |---|---|---|---|---|
-| <img src="svg/ma-discord-bot.svg" width="48" alt=""> | Discord Bot | `ma-discord-bot` | discordbot | Bot head with speech tail |
+| <img src="svg/ma-discord-bot.svg" width="48" alt=""> | Discord Bot | `ma-discord-bot` | Tamarin (replaces discordbot) | Bot head with speech tail |
 | <img src="svg/ma-skills-experience.svg" width="48" alt=""> | Skill & Experience | `ma-skills-experience` | skill-tracker | Stepped level-up stairs |
 | <img src="svg/ma-team-directory.svg" width="48" alt=""> | Team Member Directory | `ma-team-directory` | directory-service | Two staggered members |
 | <img src="svg/ma-password-manager.svg" width="48" alt=""> | Password Manager | `ma-password-manager` | Vaultwarden | Padlock with keyhole |
