@@ -8,7 +8,8 @@
       "!public/r",
       "!registry.json",
       "!src/app/theme-inline.generated.css",
-      "!**/*.md"
+      "!**/*.md",
+      "!brand/app-icons/glyphs.json"
     ]
   },
   "formatter": {

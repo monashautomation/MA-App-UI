@@ -13,9 +13,10 @@
     "build": "pnpm registry:build && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check . && node registry/ma/scripts/check-brand-colours.mjs registry src",
+    "lint": "biome check . && node registry/ma/scripts/check-brand-colours.mjs registry src && node scripts/build-app-icons.mjs --check",
     "format": "biome check --write .",
-    "screenshots": "pnpm build && node scripts/screenshots.mjs"
+    "screenshots": "pnpm build && node scripts/screenshots.mjs",
+    "icons:build": "node scripts/build-app-icons.mjs"
   },
   "dependencies": {
     "@fontsource/blinker": "^5.3.0",

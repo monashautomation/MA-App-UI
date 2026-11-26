@@ -10,6 +10,7 @@ older app.
 
 - What exists: [`COMPONENTS.md`](COMPONENTS.md) (generated)
 - How to prompt an AI agent to build with this: [`docs/PROMPTING.md`](docs/PROMPTING.md)
+- App icons for Authentik and favicons, and the icon style: [`brand/app-icons/`](brand/app-icons/README.md)
 - See them: `pnpm install && pnpm dev`, then http://localhost:3000 (light/dark, phone widths)
 
 ## Design choices
@@ -33,8 +34,11 @@ Everything here follows the Brand Identity Guidebook v1.0 (central-platform-argo
 | **Radius 10 px** base; 44 px touch targets in the shell | Matches inventory-system's reviewed design; WCAG target size. |
 | **Top nav by default** (bottom bar on phones, labels always visible); sidebar only for apps with many sections | Fewer clicks for most apps; icon-only nav is hard to learn. |
 | **Every list has loading, empty and error states** | No dead ends; members always know what to do next. |
+| **App icons are lettermark blocks**: 8×8 grid, 3-unit rounded corners, Onyx tile, Platinum object, one Blue accent ([style](brand/app-icons/README.md)) | One suite in the Authentik library; the stepped geometry comes from the lettermark. |
 
 ## Gallery
+
+<img src="brand/app-icons/svg/ma-discord-bot.svg" width="56" alt="Discord Bot"> <img src="brand/app-icons/svg/ma-skills-experience.svg" width="56" alt="Skill & Experience"> <img src="brand/app-icons/svg/ma-team-directory.svg" width="56" alt="Team Member Directory"> <img src="brand/app-icons/svg/ma-password-manager.svg" width="56" alt="Password Manager"> <img src="brand/app-icons/svg/ma-ticket-system.svg" width="56" alt="Ticket System"> <img src="brand/app-icons/svg/ma-website-builder.svg" width="56" alt="Website Builder"> <img src="brand/app-icons/svg/ma-inventory.svg" width="56" alt="Inventory"> <img src="brand/app-icons/svg/ma-3d-print.svg" width="56" alt="3D Print System"> <img src="brand/app-icons/svg/ma-cloudflare-links.svg" width="56" alt="Cloudflare Links"> <img src="brand/app-icons/svg/ma-google-drive.svg" width="56" alt="Google Drive"> <img src="brand/app-icons/svg/ma-finance-ledger.svg" width="56" alt="Finance Ledger"> <img src="brand/app-icons/svg/ma-crm.svg" width="56" alt="CRM"> <img src="brand/app-icons/svg/ma-email.svg" width="56" alt="Email"> <img src="brand/app-icons/svg/ma-notion.svg" width="56" alt="Notion"> <img src="brand/app-icons/svg/ma-online-arcade.svg" width="56" alt="Online Arcade">
 
 Generated with `pnpm screenshots` (from the showcase in this repo). Regenerate and commit
 them whenever a component changes.
