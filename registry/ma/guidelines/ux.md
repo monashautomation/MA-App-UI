@@ -46,7 +46,7 @@ Design every list and page for **loading, empty, error, partial and full** befor
 - Status uses `StatusBadge` and always has a text label, never colour alone.
 
 ## 5. Writing
-- Australian English, plain and short, active voice, second person ("You've borrowed 3 items").
+- Australian English (the Australian Government Style Manual is our reference), plain and short, active voice, second person ("You've borrowed 3 items"). Aim for text a Year 7 reader can follow; explain jargon.
 - Sentence case for headings, buttons and labels ("Request consumables", not "Request Consumables").
 - Buttons say what happens: verb + thing ("Approve order", "Return item"), not "OK", "Submit", "Continue".
 - Use "…" for actions that need more input ("Rename…") and for progress ("Saving…").
@@ -54,13 +54,38 @@ Design every list and page for **loading, empty, error, partial and full** befor
 - Don't put the only copy of information in a tooltip or placeholder.
 - Name things the way members do (check existing apps), consistently across the app.
 
-## 6. Accessibility (WCAG 2.2 AA)
+## 6. Accessibility: WCAG 2.2 Level AA
+
+**Why this level.** Under the *Disability Discrimination Act 1992* (Cth), digital services
+must not discriminate against people with disability. The Australian Human Rights
+Commission's 2025 guidelines on equal access to digital goods and services recommend
+**WCAG 2.2 Level AA** as the minimum; Victorian Government services have required it since
+January 2025, and Australian Government digital standards point to the latest WCAG.
+Monash's digital accessibility team works to WCAG 2.1 AA, which 2.2 AA includes. Formal
+ICT procurement uses AS EN 301 549 (which references WCAG). So every MA app targets
+**WCAG 2.2 AA**, and the components are built to it.
+
+Core rules:
 - Native elements first (`button`, `a`, `label`, `table`), ARIA only to fill gaps.
-- Icon-only buttons have `aria-label`; decorative icons `aria-hidden`.
-- Text contrast ≥ 4.5:1 (3:1 for large text and UI parts); the theme tokens meet this, so don't invent colours. Text on Blue is Onyx.
+- Every control has an accessible name: icon-only buttons get `aria-label`; decorative icons `aria-hidden`.
+- Text contrast ≥ 4.5:1 (3:1 for large text, icons and control borders). The theme tokens meet this, so don't invent colours. Text on Blue is Onyx.
+- Information isn't carried by colour alone (status badges have text; errors have words).
 - Images: meaningful `alt`, or `alt=""` if decorative; set `width`/`height`.
-- Honour `prefers-reduced-motion`.
-- Check with the keyboard alone and with axe (the `ui-review` skill runs it).
+- Content reflows at 320 px wide and 200% zoom without losing anything.
+- Honour `prefers-reduced-motion`; nothing flashes more than 3 times a second.
+- Page `<title>` says where you are ("Loans · Inventory"); `lang="en-AU"` on `<html>`.
+
+New in WCAG 2.2, and easy to miss:
+- **Focus not obscured (2.4.11):** a focused element is never hidden behind sticky headers, bottom bars, cookie banners or toasts. Use `scroll-padding-top`/`scroll-margin` with sticky bars.
+- **Target size (2.5.8):** targets ≥ 24 × 24 px (we use 44 px on phones).
+- **Dragging movements (2.5.7):** anything done by dragging (reorder, sliders, maps) also has a click/keyboard way.
+- **Consistent help (3.2.6):** help and "Report a problem" sit in the same place on every page (AppShell `helpHref`, top right).
+- **Redundant entry (3.3.7):** don't ask for the same information twice in a process; pre-fill from what we know (Authentik profile, earlier steps).
+- **Accessible authentication (3.3.8):** no puzzles or memory tests to sign in; sign-in goes through Authentik and allows password managers and paste.
+
+Check: keyboard only, screen reader spot-check (VoiceOver/NVDA) on new flows, and axe
+(`node scripts/ui-check.mjs`) with no serious or critical issues. Automated tools catch
+only part of WCAG; the keyboard and reading checks are not optional.
 
 ## 7. Motion and performance
 - Animate only `transform` and `opacity`, 150–250 ms, never `transition: all`. Motion explains a change; it isn't decoration.
@@ -76,7 +101,7 @@ Design every list and page for **loading, empty, error, partial and full** befor
 1. Light, dark, 360 px and 1280 px screenshots look right; no sideways scroll.
 2. Keyboard-only run-through works; focus visible throughout.
 3. Loading, empty and error states exist and read well.
-4. axe shows no serious or critical issues.
+4. axe shows no serious or critical issues, and the WCAG 2.2 items in §6 hold (focus not hidden, targets, drag alternatives).
 5. `pnpm lint` (includes brand colours) passes.
 
 ---

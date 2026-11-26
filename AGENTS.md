@@ -8,6 +8,7 @@ source code. Read `README.md` for the why; this file is the rules.
 - What exists and what each file exports: `COMPONENTS.md`. Use these instead of writing new UI.
 - Add or update in an app: `node scripts/add.mjs <app-dir> <item...> [--overwrite]` (run `pnpm install` here once). Never hand-copy files: the script rewrites imports and merges the theme.
 - UX rules every app follows: `registry/ma/guidelines/ux.md` (installed in apps as `docs/agents/ux.md`).
+- For people writing prompts: `docs/PROMPTING.md`.
 
 ## Changing components (this repo)
 - Edit only `registry/ma/**`. `registry.json`, `COMPONENTS.md`, `public/r/` and `*.generated.css` are generated: run `pnpm registry:build`.

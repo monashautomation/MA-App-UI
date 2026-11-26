@@ -9,6 +9,7 @@ this repo is for updating components, adding new ones, or bringing them into an
 older app.
 
 - What exists: [`COMPONENTS.md`](COMPONENTS.md) (generated)
+- How to prompt an AI agent to build with this: [`docs/PROMPTING.md`](docs/PROMPTING.md)
 - See them: `pnpm install && pnpm dev`, then http://localhost:3000 (light/dark, phone widths)
 
 ## Design choices
