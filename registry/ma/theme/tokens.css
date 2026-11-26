@@ -51,7 +51,7 @@
   --success-bg: #e3f3eb;
   --warning: #8f5600;
   --warning-bg: #fff1d6;
-  --info: #0a6fd1;
+  --info: #0866c0; /* 5.0:1 on --info-bg (#0a6fd1 was 4.3:1) */
   --info-bg: #e1f1ff;
   --danger: #c0262d;
   --danger-bg: #fde6e7;
