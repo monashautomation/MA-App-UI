@@ -14,7 +14,7 @@ const buttonVariants = cva(
           "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         // Outline red for risky actions that sit beside normal ones. Use the
         // solid "destructive" variant only on the final confirm step.
-        danger: "border border-destructive bg-transparent text-destructive hover:bg-danger-bg",
+        danger: "border border-destructive bg-transparent text-danger hover:bg-danger-bg",
         outline: "border border-foreground/70 bg-transparent hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
