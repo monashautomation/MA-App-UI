@@ -5,7 +5,8 @@ a Monash Automation app with **MA-App-Template** and **MA-App-UI**, and get some
 secure, accessible and on-brand on the first or second try.
 
 Short version: **the agent already knows the rules. Your prompt tells it what to build, for
-whom, and who may see or change what.** Then make it check its own work.
+whom, and who may see or change what.** Then make it check its own work, including a
+security review (§5).
 
 ## 1. What the agent already reads
 
@@ -147,19 +148,73 @@ keeping behaviour the same. Stop after the first page so I can check it.
 Don't change auth or data code in this task.
 ```
 
-## 5. After the first answer: make it critique itself
+## 5. Security
+
+The template's rules (`AGENTS.md`, `docs/agents/security.md`, the `security-check` skill)
+cover the code patterns. Your prompt has to supply what the agent can't know.
+
+**Put these in the prompt**
+- **Access, per action**: who may see, create, change, delete. "Members see their own;
+  admins (`ADMIN_GROUPS`) see all" is enough. Unknown? Say "ask me".
+- **Personal data**: which fields are personal (names, emails, student IDs, WWC numbers,
+  phone numbers) and who needs to see them. Default: only the owner and admins.
+- **What happens on leaving**: a member removed from the club or an admin demoted must lose
+  access straight away (roles come from Authentik groups each request, never a stored flag).
+- **Other systems**: which service calls this app or is called by it. Each caller gets its
+  own key; nothing reaches Discord except through discordbot.
+- **AI features**: what the model may do, and that it can never do more than the person
+  asking could. User text and fetched pages are untrusted input.
+- **Uploads and links**: file types and sizes allowed; any URL fetched on a user's behalf.
+
+**Never put in a prompt**: secrets, tokens, `.env` contents, real member data, production
+URLs with credentials. Use made-up examples. If a tool asks for a key, add it to OpenBao
+through Systems & Infra instead.
+
+**Deeper review with Cloudflare's security-audit skill**
+
+MA uses Cloudflare's [security-audit skill](https://github.com/cloudflare/security-audit-skill)
+(reviewed and pinned at `c1c8a8c`; install steps in the template's `docs/agents/security.md`,
+"Deeper review"). Install it once for your user, not into an app repo.
+
+- **Focused review** (cheap): for any change to auth, roles, ownership, personal data,
+  uploads, outbound requests, webhooks, service keys or AI tools.
+- **Full audit** (expensive, many sub-agents): before an app's first production deploy,
+  after a big auth or data-model change, or when Systems & Infra asks.
+- The template tells agents to use the skill when it's installed and, when it isn't, to
+  **ask you to install it** rather than download it themselves. If an agent says the review
+  didn't run, install it and ask again.
+- Reports stay outside the repo (`~/security-audit-skill/<repo>/run-<N>`). Never commit
+  them or paste exploit detail into issues or PRs, especially in public repos; send findings
+  to the maintainers.
+
+```text
+Use the security-audit skill in guidance mode to review this change only
+(not the full audit): <branch, files or "the current diff">.
+Focus on access control, identity (Authentik sub, never email), personal data in responses
+and logs, and <anything specific>. For each finding give file:line, who could exploit it,
+and the smallest fix. Then fix them and re-run security-check.
+```
+
+```text
+Run a full security audit of this repo with the security-audit skill, <quick|standard> profile.
+Write output to ~/security-audit-skill/<repo>/ (outside the repo); don't commit anything.
+Don't execute app code unless it can be sandboxed. When done, summarise confirmed findings
+by severity with the fix for each, and list what needs validation.
+```
+
+## 6. After the first answer: make it critique itself
 
 One or two review rounds catch most problems. Ask, in a fresh message:
 
 - *"What is wrong or risky in your diff? Check every route for withAuth and an ownership filter. Fix what you find."*
-- *"Run the security-check skill on this change."*
+- *"Run the security-check skill on this change, then a focused security-audit review."*
 - *"Run the ui-review skill. Show me the phone screenshot."*
 - *"Which states did you not build (loading, empty, error, no permission)? Add them."*
 - *"Where could someone else's data leak — in a response, a log, an error message, an LLM prompt?"*
 
 Stop after two rounds with no new findings; more rounds mostly reword.
 
-## 6. Good vs bad
+## 7. Good vs bad
 
 | Bad | Better | Why |
 |---|---|---|
@@ -170,7 +225,7 @@ Stop after two rounds with no new findings; more rounds mostly reword.
 | "Fix the tests" | "Find why <test> fails and fix the code, not the test" | Otherwise tests get weakened to pass |
 | Pasting all of ux.md into the prompt | "Follow docs/agents/ux.md" | Costs tokens every turn and drifts from the real file |
 
-## 7. Watch for these in agent output
+## 8. Watch for these in agent output
 
 - A route or server action with no `withAuth`, or a query with no `ownerId` filter.
 - Users matched by email, or a role stored in a table the user can edit.
@@ -180,8 +235,10 @@ Stop after two rounds with no new findings; more rounds mostly reword.
 - New dependencies, edits to `AGENTS.md`, `.github/`, `Dockerfile`, `deploy/` or existing migrations you didn't ask for.
 - Tests skipped, deleted or loosened; `// TODO: add auth`.
 - Secrets or `.env` contents in code, logs or the chat.
+- "The security-audit skill isn't installed" buried in a summary: install it and ask for the review.
+- Personal data (emails, student IDs) in API responses, logs, error messages or LLM prompts.
 
-## 8. Keep token use down
+## 9. Keep token use down
 
 - One feature per session; start a new session for unrelated work.
 - Ask for a plan first on anything bigger than one file.

@@ -17,6 +17,7 @@ source code. Read `README.md` for the why; this file is the rules.
 - Colours only from `registry/ma/theme/tokens.css` tokens; never hex or raw Tailwind palette classes. Text on Blue is Onyx.
 - Interactive components (Radix, hooks, context) start with `"use client"`.
 - Components are presentational: no fetching, no auth, no app logic. Apps pass data and callbacks in.
+- Security in components: no `dangerouslySetInnerHTML` or `eval` (only exception: `chart.tsx` writes CSS from the developer's chart config, so never put user input in chart config keys or colours); render user text as text; links from props only with `http(s)`/relative URLs; `target="_blank"` gets `rel="noopener noreferrer"`; never log or display tokens. Security-sensitive changes get a focused review with Cloudflare's `security-audit` skill (install steps: MA-App-Template `docs/agents/security.md`); if it isn't installed, ask the person rather than installing it.
 - Accessibility is part of the component: build on Radix/native elements, keyboard support per WAI-ARIA APG, visible focus, ≥ 44 px targets on phones.
 - New npm dependency: only if well-known and maintained; confirm it exists on npmjs.com with real download history (AI tools invent package names, and attackers register them). Pin via `pnpm add`, commit the lockfile, and say why in the PR.
 
