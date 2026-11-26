@@ -1,0 +1,217 @@
+{
+  "$comment": "Source of truth for app icons (not auto-formatted, so each grid row stays one line). '#' = main colour, '+' = accent, '.' = empty. Run `pnpm icons:build` after editing.",
+  "icons": [
+    {
+      "id": "discord-bot",
+      "name": "Discord Bot",
+      "note": "Bot head with speech tail",
+      "grid": [
+        "....+...",
+        "....#...",
+        ".######.",
+        ".#+##+#.",
+        "##+##+##",
+        ".######.",
+        ".##....."
+      ]
+    },
+    {
+      "id": "skills-experience",
+      "name": "Skill & Experience",
+      "note": "Stepped level-up stairs",
+      "grid": [
+        "......++",
+        "......++",
+        "....##..",
+        "....##..",
+        "..####..",
+        "..####..",
+        "######..",
+        "######.."
+      ]
+    },
+    {
+      "id": "team-directory",
+      "name": "Team Member Directory",
+      "note": "Two staggered members",
+      "grid": [
+        ".##.....",
+        ".##.....",
+        ".....++.",
+        "####.++.",
+        "####....",
+        "....####",
+        "....####"
+      ]
+    },
+    {
+      "id": "password-manager",
+      "name": "Password Manager",
+      "note": "Padlock with keyhole",
+      "grid": [
+        "..####..",
+        "..#..#..",
+        ".######.",
+        ".######.",
+        ".##++##.",
+        ".##++##.",
+        ".######."
+      ]
+    },
+    {
+      "id": "ticket-system",
+      "name": "Ticket System",
+      "note": "Notched ticket with tear-off stub",
+      "grid": [
+        "#####.++",
+        "#####.++",
+        ".####.+.",
+        "#####.++",
+        "#####.++"
+      ]
+    },
+    {
+      "id": "website-builder",
+      "name": "Website Builder",
+      "note": "Browser frame with layout blocks",
+      "grid": [
+        "########",
+        "#+#+####",
+        "########",
+        "#......#",
+        "#.++++.#",
+        "#......#",
+        "#.+.##.#",
+        "########"
+      ]
+    },
+    {
+      "id": "inventory",
+      "name": "Inventory",
+      "note": "Stacked stock boxes",
+      "grid": [
+        "..+++...",
+        "..+++...",
+        "..+++...",
+        "........",
+        "###.###.",
+        "###.###.",
+        "###.###."
+      ]
+    },
+    {
+      "id": "3d-print",
+      "name": "3D Print System",
+      "note": "Gantry, nozzle and printed part",
+      "grid": [
+        "########",
+        "#......#",
+        "#.####.#",
+        "#..##..#",
+        "#......#",
+        "#..++..#",
+        "#.++++.#",
+        "########"
+      ]
+    },
+    {
+      "id": "cloudflare-links",
+      "name": "Cloudflare Links",
+      "note": "Interlocked chain links",
+      "grid": [
+        "...#####",
+        "...#...#",
+        "...#...#",
+        "+++#+..#",
+        "+..#+###",
+        "+...+...",
+        "+...+...",
+        "+++++..."
+      ]
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "note": "Shared folder with raised tab",
+      "grid": [
+        "+++.....",
+        "++++++++",
+        "+++#####",
+        "++######",
+        "+#######",
+        "########",
+        "########"
+      ]
+    },
+    {
+      "id": "finance-ledger",
+      "name": "Finance Ledger",
+      "note": "Ledger book with rising entries",
+      "grid": [
+        ".#######",
+        "+#######",
+        "+#####+#",
+        "+###+#+#",
+        "+#+#+#+#",
+        "+#######",
+        ".#######"
+      ]
+    },
+    {
+      "id": "crm",
+      "name": "CRM",
+      "note": "Partnership briefcase with funding clasp",
+      "grid": [
+        "..####..",
+        "..#..#..",
+        "########",
+        "########",
+        "++++++++",
+        "########",
+        "########"
+      ]
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "note": "Envelope with stepped flap",
+      "grid": [
+        "########",
+        "++####++",
+        "#++##++#",
+        "##++++##",
+        "###++###",
+        "########"
+      ]
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "note": "Notion N cut into an offset page",
+      "grid": [
+        "#######.",
+        "#.###.#+",
+        "#..##.#+",
+        "#.#.#.#+",
+        "#.##..#+",
+        "#.###.#+",
+        "#######+",
+        ".+++++++"
+      ]
+    },
+    {
+      "id": "online-arcade",
+      "name": "Online Arcade",
+      "note": "Gamepad with D-pad and button diamond",
+      "grid": [
+        ".########.",
+        "###.###+##",
+        "##...#+#+#",
+        "###.###+##",
+        "####..####",
+        "###....###",
+        ".##....##."
+      ]
+    }
+  ]
+}
