@@ -6,6 +6,38 @@ import * as React from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./dialog";
 import { cn } from "./utils";
 
+/**
+ * cmdk keeps the selected option visible with `element.scrollIntoView()`, which also
+ * scrolls the page: an inline palette pulled the whole page down to itself on load
+ * (it auto-selects the first option) and on every arrow key. We give items and group
+ * headings a scrollIntoView that only scrolls their own list, so the page never moves.
+ */
+function scrollWithinList(this: HTMLElement) {
+  const list = this.closest<HTMLElement>("[cmdk-list]");
+  if (!list) return;
+  const box = list.getBoundingClientRect();
+  const el = this.getBoundingClientRect();
+  if (el.top < box.top) list.scrollTop -= box.top - el.top;
+  else if (el.bottom > box.bottom) list.scrollTop += el.bottom - box.bottom;
+}
+
+function keepScrollInList(node: HTMLElement | null) {
+  if (!node) return;
+  const targets = node.matches("[cmdk-group]")
+    ? node.querySelectorAll<HTMLElement>(":scope > [cmdk-group-heading]")
+    : [node];
+  for (const el of targets) el.scrollIntoView = scrollWithinList;
+}
+
+function mergeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
+  return (node: T | null) => {
+    for (const ref of refs) {
+      if (typeof ref === "function") ref(node);
+      else if (ref) (ref as React.RefObject<T | null>).current = node;
+    }
+  };
+}
+
 function Command({ className, ...props }: React.ComponentProps<typeof CommandPrimitive>) {
   return (
     <CommandPrimitive
@@ -77,9 +109,10 @@ function CommandEmpty({ ...props }: React.ComponentProps<typeof CommandPrimitive
   return <CommandPrimitive.Empty data-slot="command-empty" className="py-6 text-center text-sm" {...props} />;
 }
 
-function CommandGroup({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Group>) {
+function CommandGroup({ className, ref, ...props }: React.ComponentProps<typeof CommandPrimitive.Group>) {
   return (
     <CommandPrimitive.Group
+      ref={mergeRefs(ref, keepScrollInList)}
       data-slot="command-group"
       className={cn(
         "text-foreground [&_[cmdk-group-heading]]:text-muted-foreground overflow-hidden p-1 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium",
@@ -100,9 +133,10 @@ function CommandSeparator({ className, ...props }: React.ComponentProps<typeof C
   );
 }
 
-function CommandItem({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Item>) {
+function CommandItem({ className, ref, ...props }: React.ComponentProps<typeof CommandPrimitive.Item>) {
   return (
     <CommandPrimitive.Item
+      ref={mergeRefs(ref, keepScrollInList)}
       data-slot="command-item"
       className={cn(
         "data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground [&_svg:not([class*='text-'])]:text-muted-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",

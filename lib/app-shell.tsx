@@ -1,4 +1,4 @@
-import { LayoutGrid } from "lucide-react";
+import { LayoutGrid, LifeBuoy } from "lucide-react";
 import type { ReactNode } from "react";
 import { MaLogo } from "./ma-logo";
 import { cn } from "./utils";
@@ -15,6 +15,7 @@ export function AppShell({
   appName,
   appHref = "/",
   libraryUrl = "https://auth.monashautomation.com/if/user/#/library",
+  helpHref,
   nav = [],
   user,
   banner,
@@ -23,6 +24,8 @@ export function AppShell({
   appName: string;
   appHref?: string;
   libraryUrl?: string;
+  /** Help / "Report a problem" (e.g. a Tickets link). Same place on every page: WCAG 2.2 3.2.6. */
+  helpHref?: string;
   nav?: AppNavItem[];
   user?: ReactNode;
   /** e.g. <OutageBanner />, shown above the header */
@@ -34,9 +37,12 @@ export function AppShell({
       {banner}
       <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
-          <a href={appHref} className="flex items-center gap-3 text-foreground no-underline">
-            <MaLogo title="" className="h-7 w-auto" />
-            <span className="border-l border-border pl-3 text-lg font-semibold">{appName}</span>
+          <a href={appHref} className="flex min-w-0 items-center gap-3 text-foreground no-underline">
+            <MaLogo title="" className="h-7 w-auto shrink-0" />
+            {/* Long names truncate on phones instead of pushing the header sideways. */}
+            <span className="min-w-0 truncate border-l border-border pl-3 text-lg font-semibold">
+              {appName}
+            </span>
           </a>
           {nav.length > 0 ? (
             <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">
@@ -56,13 +62,24 @@ export function AppShell({
               ))}
             </nav>
           ) : null}
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+            {helpHref ? (
+              <a
+                href={helpHref}
+                className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 text-sm text-foreground no-underline hover:bg-accent sm:px-3"
+              >
+                <LifeBuoy className="size-4" aria-hidden />
+                <span className="hidden sm:inline">Help</span>
+                <span className="sr-only sm:hidden">Help</span>
+              </a>
+            ) : null}
             <a
               href={libraryUrl}
-              className="inline-flex h-11 items-center gap-2 rounded-md px-3 text-sm text-foreground no-underline hover:bg-accent"
+              className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 text-sm text-foreground no-underline hover:bg-accent sm:px-3"
             >
               <LayoutGrid className="size-4" aria-hidden />
               <span className="hidden sm:inline">All apps</span>
+              <span className="sr-only sm:hidden">All apps</span>
             </a>
             {user}
           </div>

@@ -1,7 +1,14 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**", "!.next", "!node_modules", "!lib/theme-inline.css", "!COMPONENTS.md"]
+    "includes": [
+      "**",
+      "!.next",
+      "!node_modules",
+      "!lib/theme-inline.css",
+      "!**/*.md",
+      "!brand/app-icons/glyphs.json"
+    ]
   },
   "formatter": {
     "indentStyle": "space",

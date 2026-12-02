@@ -1,2 +1,8 @@
 @import "tailwindcss";
 @import "../../lib/theme.css";
+
+@layer base {
+  code {
+    overflow-wrap: anywhere;
+  }
+}

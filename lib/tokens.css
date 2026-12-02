@@ -51,8 +51,9 @@
   --success-bg: #e3f3eb;
   --warning: #8f5600;
   --warning-bg: #fff1d6;
-  --info: #0a6fd1;
+  --info: #0866c0; /* 5.0:1 on --info-bg (#0a6fd1 was 4.3:1) */
   --info-bg: #e1f1ff;
+  --danger: #c0262d;
   --danger-bg: #fde6e7;
   --chart-1: #1393ff;
   --chart-2: #15774a;
@@ -94,6 +95,7 @@
     --warning-bg: #3a2e12;
     --info: #4db0ff;
     --info-bg: #12304d;
+    --danger: #ff8a8e; /* text on --danger-bg: 6.8:1 (#d43d43 was 3.3:1) */
     --danger-bg: #3c1b1d;
     --chart-1: #4db0ff;
     --chart-2: #3fcf8e;
@@ -135,6 +137,7 @@
   --warning-bg: #3a2e12;
   --info: #4db0ff;
   --info-bg: #12304d;
+  --danger: #ff8a8e;
   --danger-bg: #3c1b1d;
   --chart-1: #4db0ff;
   --chart-2: #3fcf8e;

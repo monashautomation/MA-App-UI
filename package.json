@@ -1,6 +1,6 @@
 {
   "name": "@monashautomation/ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Monash Automation's shared theme and UI components.",
   "type": "module",
   "packageManager": "pnpm@10.18.3",
@@ -17,6 +17,7 @@
   "files": [
     "lib",
     "bin",
+    "guidelines",
     "COMPONENTS.md"
   ],
   "sideEffects": [
@@ -38,8 +39,10 @@
     "build": "pnpm generate && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check . && node bin/brand-lint.mjs lib src",
-    "format": "biome check --write ."
+    "lint": "biome check . && node bin/brand-lint.mjs lib src && node scripts/build-app-icons.mjs --check",
+    "format": "biome check --write .",
+    "screenshots": "pnpm build && node scripts/screenshots.mjs",
+    "icons:build": "node scripts/build-app-icons.mjs"
   },
   "peerDependencies": {
     "react": ">=19",
@@ -81,6 +84,7 @@
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "playwright": "^1.65.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }
