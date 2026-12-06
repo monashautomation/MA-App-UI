@@ -6,15 +6,17 @@ import { cn } from "./utils";
 export type AppNavItem = { label: string; href: string; icon?: ReactNode; active?: boolean };
 
 /**
- * Shared Monash Automation app frame: logo, app name, primary nav, a link back
- * to the Authentik app library, and a slot for the user menu. On phones the
+ * Shared Monash Automation app frame: logo, app name, primary nav, a way to every other app
+ * (`apps`, usually an <AppSwitcher>, else an "All apps" link to the dashboard's Apps page),
+ * and a slot for the user menu. On phones the
  * nav moves to a bottom bar (the inventory pattern), labels always visible.
  * Works in server components; pass client widgets (sign-out) via `user`.
  */
 export function AppShell({
   appName,
   appHref = "/",
-  libraryUrl = "https://auth.monashautomation.com/if/user/#/library",
+  libraryUrl = "https://dash.monashautomation.com/apps",
+  apps,
   helpHref,
   nav = [],
   user,
@@ -23,7 +25,10 @@ export function AppShell({
 }: {
   appName: string;
   appHref?: string;
+  /** Where "All apps" goes when there's no `apps` switcher: the Automation Dashboard's Apps page. */
   libraryUrl?: string;
+  /** The app switcher, e.g. <AppSwitcher groups={…} />. Replaces the plain "All apps" link. */
+  apps?: ReactNode;
   /** Help / "Report a problem" (e.g. a Tickets link). Same place on every page: WCAG 2.2 3.2.6. */
   helpHref?: string;
   nav?: AppNavItem[];
@@ -73,14 +78,16 @@ export function AppShell({
                 <span className="sr-only sm:hidden">Help</span>
               </a>
             ) : null}
-            <a
-              href={libraryUrl}
-              className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 text-sm text-foreground no-underline hover:bg-accent sm:px-3"
-            >
-              <LayoutGrid className="size-4" aria-hidden />
-              <span className="hidden sm:inline">All apps</span>
-              <span className="sr-only sm:hidden">All apps</span>
-            </a>
+            {apps ?? (
+              <a
+                href={libraryUrl}
+                className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 text-sm text-foreground no-underline hover:bg-accent sm:px-3"
+              >
+                <LayoutGrid className="size-4" aria-hidden />
+                <span className="hidden sm:inline">All apps</span>
+                <span className="sr-only sm:hidden">All apps</span>
+              </a>
+            )}
             {user}
           </div>
         </div>
