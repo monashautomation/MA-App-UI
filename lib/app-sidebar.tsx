@@ -244,6 +244,12 @@ function MenuBody({ primaryAction, groups, children, footerItems, link = Default
  */
 export function AppSidebar({ label = "Menu", ...props }: AppSidebarProps) {
   const { openMobile, setOpenMobile } = useSidebar();
+  // The sheet is opened from outside (the tab bar's More), so remember what had focus and
+  // put it back on close: keyboard and screen reader users keep their place.
+  const opener = React.useRef<HTMLElement | null>(null);
+  React.useEffect(() => {
+    if (openMobile && document.activeElement instanceof HTMLElement) opener.current = document.activeElement;
+  }, [openMobile]);
   return (
     <>
       <nav
@@ -255,6 +261,12 @@ export function AppSidebar({ label = "Menu", ...props }: AppSidebarProps) {
       <Sheet open={openMobile} onOpenChange={setOpenMobile}>
         <SheetContent
           side="left"
+          onCloseAutoFocus={(e) => {
+            if (opener.current?.isConnected) {
+              e.preventDefault();
+              opener.current.focus();
+            }
+          }}
           className="flex w-72 flex-col gap-0 bg-sidebar p-0 pt-10 text-sidebar-foreground md:hidden"
         >
           <SheetTitle className="sr-only">{label}</SheetTitle>
