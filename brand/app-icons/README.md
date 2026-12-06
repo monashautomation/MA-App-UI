@@ -26,6 +26,7 @@ Apps also use it as their favicon (`src/app/icon.svg` in Next.js).
 | <img src="svg/ma-notion.svg" width="48" alt=""> | Notion | `ma-notion` | Notion (external) | Notion N cut into an offset page |
 | <img src="svg/ma-online-arcade.svg" width="48" alt=""> | Online Arcade | `ma-online-arcade` | MA-RCADE | Gamepad with D-pad and button diamond |
 | <img src="svg/ma-macs.svg" width="48" alt=""> | Lab VMs | `ma-macs` | macs | Processor chip with pins; the core is the accent |
+| <img src="svg/ma-global-auth.svg" width="48" alt=""> | Global Auth | `ma-global-auth` | Authentik | One key for every app; the key ring's hole is the accent |
 
 Not drawn yet: NetBird, status page, Grafana/monitoring, Argo CD.
 Draw them with the rules below before they go in the Authentik library.

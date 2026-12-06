@@ -227,6 +227,18 @@
         ".######.",
         "..#..#.."
       ]
+    },
+    {
+      "id": "global-auth",
+      "name": "Global Auth",
+      "note": "One key for every app; the key ring's hole is the accent",
+      "grid": [
+        "####....",
+        "#++#....",
+        "#++#####",
+        "#++#####",
+        "####.#.#"
+      ]
     }
   ]
 }
