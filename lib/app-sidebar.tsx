@@ -295,6 +295,13 @@ export function AppTabBar({ tabs, primaryAction, link = DefaultLink, hidden }: A
     >
       {item.icon}
       <span className="max-w-full truncate">{item.label}</span>
+      {item.badge ? (
+        <span className="absolute top-0.5 left-1/2 ml-2">{item.badge}</span>
+      ) : item.count ? (
+        <span className="absolute top-0.5 left-1/2 ml-2 grid h-4 min-w-4 place-items-center rounded-full bg-warning-bg px-1 text-[10px] font-bold text-warning">
+          {item.count}
+        </span>
+      ) : null}
     </Link>
   );
 
