@@ -53,6 +53,8 @@ export type AppSidebarItem = {
   active?: boolean;
   /** A count shown on the right (pending requests, items in a cart). Hidden when 0. */
   count?: number;
+  /** Your own badge instead of `count`, such as one that streams in later. */
+  badge?: React.ReactNode;
   /** Highlight the whole row in the warning colour, for things waiting on you (a full cart). */
   attention?: boolean;
 };
@@ -113,7 +115,7 @@ function ItemRow({ item, link: Link }: { item: AppSidebarItem; link: AppSidebarL
         <Link href={item.href} onClick={close} aria-current={item.active ? "page" : undefined}>
           {item.icon}
           <span className="truncate">{item.label}</span>
-          <CountBadge count={item.count} />
+          {item.badge ?? <CountBadge count={item.count} />}
         </Link>
       </SidebarMenuButton>
     </SidebarMenuItem>
