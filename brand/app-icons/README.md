@@ -78,3 +78,9 @@ name is shown as text too (Authentik does this). The SVGs carry `role="img"` and
 2. `pnpm icons:build` (writes all three tiles). Open the SVG at 24 px and 64 px.
 3. Add a row to the table above, commit the JSON and the SVGs. `pnpm lint` fails if the
    SVGs don't match the JSON.
+
+## Favicon
+
+`brand/favicon.svg` is the favicon for every MA app and Authentik: the lettermark with white
+ink and the blue block. Copy it into the app (`public/favicon.svg`, or `src/app/icon.svg` in
+Next.js apps) rather than drawing a new one, so every tab looks the same.

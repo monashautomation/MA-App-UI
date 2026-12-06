@@ -120,6 +120,7 @@ export default function Showcase() {
         { label: "Blocks", href: "#blocks", icon: <Boxes className="size-4" /> },
         { label: "Data", href: "#data", icon: <Printer className="size-4" /> },
         { label: "Sidebar", href: "/sidebar", icon: <PanelLeft className="size-4" /> },
+        { label: "Side menu", href: "/side-menu", icon: <PanelLeft className="size-4" /> },
       ]}
       banner={<OutageBanner message="Example: Bambuddy is under maintenance until 6 pm." href="#" />}
     >

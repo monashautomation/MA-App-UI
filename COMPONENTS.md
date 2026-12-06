@@ -9,6 +9,7 @@ Import each from its own path, e.g. `import { Button } from "@monashautomation/u
 | `@monashautomation/ui/alert-dialog` | `AlertDialog`, `AlertDialogAction`, `AlertDialogCancel`, `AlertDialogContent`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogHeader`, `AlertDialogOverlay`, `AlertDialogPortal`, `AlertDialogTitle`, `AlertDialogTrigger` |  |
 | `@monashautomation/ui/alert` | `Alert`, `AlertDescription`, `AlertTitle` |  |
 | `@monashautomation/ui/app-shell` | `AppNavItem`, `AppShell` | MA app frame: logo, app name, nav (bottom bar on phones), app switcher or All apps link, user slot. |
+| `@monashautomation/ui/app-sidebar` | `AppSidebarLinkProps`, `AppSidebarLink`, `AppSidebarItem`, `AppSidebarGroup`, `AppSidebarAction`, `AppSidebarProps`, `AppSidebar`, `AppTabBarProps`, `AppTabBar`, `AppSidebarLayoutProps`, `AppSidebarLayout` | Side-menu app frame (the Inventory menu): logo, switcher, primary action, daily items, More, Admin, account footer, phone tab bar. |
 | `@monashautomation/ui/app-switcher` | `AppSwitcherApp`, `AppSwitcherGroup`, `AppSwitcher` | Switch to another MA app: the person's apps in Authentik's sections, with search; falls back to All apps. |
 | `@monashautomation/ui/badge` | `Badge`, `badgeVariants` |  |
 | `@monashautomation/ui/breadcrumb` | `Breadcrumb`, `BreadcrumbEllipsis`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbList`, `BreadcrumbPage`, `BreadcrumbSeparator` |  |

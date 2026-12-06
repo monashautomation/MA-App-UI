@@ -7,6 +7,8 @@ import { basename, extname, join } from "node:path";
 
 const LIB = "lib";
 const DESCRIPTIONS = {
+  "app-sidebar":
+    "Side-menu app frame (the Inventory menu): logo, switcher, primary action, daily items, More, Admin, account footer, phone tab bar.",
   "app-shell":
     "MA app frame: logo, app name, nav (bottom bar on phones), app switcher or All apps link, user slot.",
   "app-switcher":
