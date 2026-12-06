@@ -2,32 +2,29 @@
 
 import { ChevronRight, MoreHorizontal } from "lucide-react";
 import * as React from "react";
-import { MaLogo } from "./ma-logo";
+import { AppTopBar, phoneBarClass, phoneTabClass, phoneTabColour } from "./app-top-bar";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "./sheet";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-  SidebarTrigger,
   useSidebar,
 } from "./sidebar";
 import { cn } from "./utils";
 
 /**
- * The Monash Automation side menu, the one Inventory and Printing use, for every app whose
- * navigation lives on the left. Same order everywhere so people find things in the same place:
+ * The Monash Automation side menu (the one Inventory and Printing use), for apps with more
+ * places than fit in the top bar. It sits under the shared top bar (`AppTopBar`), so the logo,
+ * app name, app switcher and account are where they are in every other app. Menu order:
  *
- *   logo → app or workspace switcher → one primary action → daily places (four at most)
- *   → "More" (collapsed until you're on one of its pages) → Admin → footer (account, bell, theme)
+ *   one primary action → daily places (four at most) → "More" (collapsed until you're on one
+ *   of its pages) → Admin → footer rows (a cart)
  *
- * On phones the menu becomes a sheet, and `AppTabBar` puts three daily places, the primary
- * action and "More" (which opens the sheet) along the bottom.
+ * On phones the menu becomes a sheet from the left, and `AppTabBar` puts three daily places,
+ * the primary action and "More" (which opens the sheet) along the bottom.
  *
  * Presentational: the app passes items with `active` already worked out, and its own link
  * component (`next/link`, a react-router adapter) via `link`, so navigation stays client-side.
@@ -189,79 +186,27 @@ function ActionButton({ action, link: Link }: { action: AppSidebarAction; link: 
 }
 
 export type AppSidebarProps = {
-  /** Where the logo goes: the app's home page. */
-  homeHref?: string;
-  /** The app's name, under the logo. Leave out when `switcher` already names it. */
-  appName?: string;
-  /** A workspace switcher (Inventory ↔ Printing). Replaces the app name. */
-  switcher?: React.ReactNode;
   /** The single big action (Scan, New print, New request). */
   primaryAction?: AppSidebarAction;
   groups: AppSidebarGroup[];
   /** Anything app-specific after the groups (the dashboard's list of your apps). */
   children?: React.ReactNode;
-  /** Rows above the account line (a cart). */
+  /** Rows pinned to the bottom of the menu (a cart). */
   footerItems?: AppSidebarItem[];
-  /** The signed-in person: name and where their settings are. */
-  account?: { name: string; href?: string; avatar?: React.ReactNode };
-  /** Small controls beside the account: notifications, theme toggle, sign out. */
-  accountActions?: React.ReactNode;
+  /** Accessible name for the menu. */
+  label?: string;
   link?: AppSidebarLink;
 };
 
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase())
-    .join("");
-}
-
-export function AppSidebar({
-  homeHref = "/",
-  appName,
-  switcher,
-  primaryAction,
-  groups,
-  children,
-  footerItems,
-  account,
-  accountActions,
-  link = DefaultLink,
-}: AppSidebarProps) {
-  const Link = link;
-  const close = useCloseOnPhone();
-  const accountInner = account ? (
-    <>
-      {account.avatar ?? (
-        <span
-          aria-hidden
-          className="grid size-7 shrink-0 place-items-center rounded-full bg-sidebar-accent text-xs font-semibold text-sidebar-accent-foreground"
-        >
-          {initials(account.name)}
-        </span>
-      )}
-      <span className="truncate">{account.name}</span>
-    </>
-  ) : null;
-  const accountCls =
-    "flex min-h-9 min-w-0 flex-1 items-center gap-2 rounded-md p-1 text-left text-sm text-sidebar-foreground no-underline outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring";
-
+function MenuBody({ primaryAction, groups, children, footerItems, link = DefaultLink }: AppSidebarProps) {
   return (
-    <Sidebar>
-      <SidebarHeader className="gap-3 p-3">
-        <Link href={homeHref} onClick={close} className="flex flex-col gap-1 px-1.5 pt-1 no-underline">
-          <MaLogo className="h-6 w-auto self-start" title={appName ? "" : undefined} />
-          {appName && !switcher ? (
-            <span className="text-sm font-semibold text-sidebar-foreground">{appName}</span>
-          ) : null}
-        </Link>
-        {switcher}
-        {primaryAction ? <ActionButton action={primaryAction} link={link} /> : null}
-      </SidebarHeader>
-
-      <SidebarContent className="ma-scroll-quiet px-1">
+    <>
+      <div className="ma-scroll-quiet flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-2 py-3">
+        {primaryAction ? (
+          <div className="px-1 pb-2">
+            <ActionButton action={primaryAction} link={link} />
+          </div>
+        ) : null}
         {groups.map((group, i) =>
           group.collapsible ? (
             <CollapsibleGroup key={group.label ?? i} group={group} link={link} />
@@ -279,35 +224,47 @@ export function AppSidebar({
           ),
         )}
         {children}
-      </SidebarContent>
-
-      {footerItems?.length || account || accountActions ? (
-        <SidebarFooter className="gap-1 border-t border-sidebar-border p-2">
-          {footerItems?.length ? (
-            <SidebarMenu>
-              {footerItems.map((item) => (
-                <ItemRow key={item.href} item={item} link={link} />
-              ))}
-            </SidebarMenu>
-          ) : null}
-          <div className="flex items-center gap-1 px-1">
-            {account?.href ? (
-              <Link href={account.href} onClick={close} className={accountCls} aria-label="Account settings">
-                {accountInner}
-              </Link>
-            ) : (
-              <div className={cn(accountCls, "hover:bg-transparent")}>{accountInner}</div>
-            )}
-            {accountActions}
-          </div>
-        </SidebarFooter>
+      </div>
+      {footerItems?.length ? (
+        <div className="border-t border-sidebar-border p-2">
+          <SidebarMenu>
+            {footerItems.map((item) => (
+              <ItemRow key={item.href} item={item} link={link} />
+            ))}
+          </SidebarMenu>
+        </div>
       ) : null}
-    </Sidebar>
+    </>
   );
 }
 
-const tabClass =
-  "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1 text-[11px] font-semibold no-underline outline-none focus-visible:ring-2 focus-visible:ring-primary [&_svg]:size-5";
+/**
+ * The menu itself: a sticky column under the top bar from `md`, a sheet from the left on
+ * phones (opened by the tab bar's "More"). Use inside `AppSidebarLayout`.
+ */
+export function AppSidebar({ label = "Menu", ...props }: AppSidebarProps) {
+  const { openMobile, setOpenMobile } = useSidebar();
+  return (
+    <>
+      <nav
+        aria-label={label}
+        className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-60 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex"
+      >
+        <MenuBody {...props} />
+      </nav>
+      <Sheet open={openMobile} onOpenChange={setOpenMobile}>
+        <SheetContent
+          side="left"
+          className="flex w-72 flex-col gap-0 bg-sidebar p-0 pt-10 text-sidebar-foreground md:hidden"
+        >
+          <SheetTitle className="sr-only">{label}</SheetTitle>
+          <SheetDescription className="sr-only">Every place in this app.</SheetDescription>
+          <MenuBody {...props} />
+        </SheetContent>
+      </Sheet>
+    </>
+  );
+}
 
 export type AppTabBarProps = {
   /** Up to three daily places: two go left of the primary action, one right. Four without one. */
@@ -319,8 +276,8 @@ export type AppTabBarProps = {
 };
 
 /**
- * Phone-only bottom bar (hidden from `md`, where the side menu is always visible). Onyx in
- * both themes, so it reads as the same object in every app. "More" opens the full side menu.
+ * Phone-only bottom bar (hidden from `md`, where the side menu is always visible). Same look as
+ * AppShell's phone bar, so it reads as the same object in every app. "More" opens the side menu.
  */
 export function AppTabBar({ tabs, primaryAction, link = DefaultLink, hidden }: AppTabBarProps) {
   const { setOpenMobile } = useSidebar();
@@ -334,7 +291,7 @@ export function AppTabBar({ tabs, primaryAction, link = DefaultLink, hidden }: A
       key={item.href}
       href={item.href}
       aria-current={item.active ? "page" : undefined}
-      className={cn(tabClass, item.active ? "text-(--ma-blue)" : "text-(--ma-platinum)/75")}
+      className={cn(phoneTabClass, phoneTabColour(item.active))}
     >
       {item.icon}
       <span className="max-w-full truncate">{item.label}</span>
@@ -369,10 +326,7 @@ export function AppTabBar({ tabs, primaryAction, link = DefaultLink, hidden }: A
 
   const cols = shown.length + (centre ? 1 : 0) + 1;
   return (
-    <nav
-      aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-(--ma-platinum)/10 bg-(--ma-onyx) pb-[env(safe-area-inset-bottom)] md:hidden"
-    >
+    <nav aria-label="Main" className={phoneBarClass}>
       <div
         className="grid items-end px-1 py-1.5"
         style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
@@ -389,7 +343,7 @@ export function AppTabBar({ tabs, primaryAction, link = DefaultLink, hidden }: A
         <button
           type="button"
           onClick={() => setOpenMobile(true)}
-          className={cn(tabClass, "text-(--ma-platinum)/75")}
+          className={cn(phoneTabClass, phoneTabColour(false))}
         >
           <MoreHorizontal aria-hidden />
           More
@@ -400,50 +354,66 @@ export function AppTabBar({ tabs, primaryAction, link = DefaultLink, hidden }: A
 }
 
 export type AppSidebarLayoutProps = {
+  appName: string;
+  appHref?: string;
+  /** Replaces the app name in the top bar with a switcher (Inventory ↔ Printing). */
+  appMenu?: React.ReactNode;
+  helpHref?: string;
+  libraryUrl?: string;
+  /** The app switcher (`<AppSwitcher>` or `<ma-app-switcher>`). */
+  apps?: React.ReactNode;
+  /** The signed-in person, top right: avatar/name, notifications, theme toggle, sign out. */
+  user?: React.ReactNode;
   /** An `<AppSidebar>`. */
   sidebar: React.ReactNode;
   /** An `<AppTabBar>` for phones. */
   tabBar?: React.ReactNode;
-  /** Above the page (an outage banner). */
+  /** Above the top bar (an outage banner). */
   banner?: React.ReactNode;
-  /** Left of the top row, after the menu button: breadcrumbs or the page title. */
-  topLeft?: React.ReactNode;
-  /** Right of the top row: the app switcher (`<ma-app-switcher>` or `AppSwitcher`). */
-  topRight?: React.ReactNode;
-  /** Hide the menu button (a full-screen page). */
-  hideTrigger?: boolean;
+  /** A row above the page: breadcrumbs. */
+  crumbs?: React.ReactNode;
   children: React.ReactNode;
 };
 
 /**
- * The frame for a side-menu app: menu on the left, a slim top row (menu button, breadcrumbs,
- * app switcher), the page, and the phone tab bar. Leaves room at the bottom on phones so the
+ * Frame for an app with a side menu: the shared top bar (same as `AppShell`), the menu on the
+ * left under it, the page, and the phone tab bar. Leaves room at the bottom on phones so the
  * tab bar never covers content.
  */
 export function AppSidebarLayout({
+  appName,
+  appHref,
+  appMenu,
+  helpHref,
+  libraryUrl,
+  apps,
+  user,
   sidebar,
   tabBar,
   banner,
-  topLeft,
-  topRight,
-  hideTrigger,
+  crumbs,
   children,
 }: AppSidebarLayoutProps) {
   return (
-    <SidebarProvider>
-      {sidebar}
-      <div className="flex min-w-0 flex-1 flex-col">
-        {banner}
-        <main id="main" className="m-4 min-w-0 pb-24 md:pb-0">
-          <div className="flex min-h-9 flex-row items-center gap-2">
-            {hideTrigger ? null : <SidebarTrigger />}
-            <div className="min-w-0 flex-1">{topLeft}</div>
-            {topRight ? <div className="ml-auto shrink-0 text-sm">{topRight}</div> : null}
-          </div>
+    <div className="min-h-dvh bg-background text-foreground">
+      {banner}
+      <AppTopBar
+        appName={appName}
+        appHref={appHref}
+        appMenu={appMenu}
+        helpHref={helpHref}
+        libraryUrl={libraryUrl}
+        apps={apps}
+        user={user}
+      />
+      <SidebarProvider className="min-h-0 items-start">
+        {sidebar}
+        <main id="main" className="min-w-0 flex-1 px-4 py-6 pb-28 md:pb-8 lg:px-7">
+          {crumbs ? <div className="mb-4 min-h-6">{crumbs}</div> : null}
           {children}
         </main>
-      </div>
-      {tabBar}
-    </SidebarProvider>
+        {tabBar}
+      </SidebarProvider>
+    </div>
   );
 }

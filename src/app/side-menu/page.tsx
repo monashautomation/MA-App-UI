@@ -7,6 +7,7 @@ import {
   AppTabBar,
 } from "@monashautomation/ui/app-sidebar";
 import { AppSwitcher } from "@monashautomation/ui/app-switcher";
+import { Button } from "@monashautomation/ui/button";
 import { PageHeader } from "@monashautomation/ui/page-header";
 import {
   ArrowRightToLine,
@@ -22,7 +23,7 @@ import {
   Wrench,
 } from "lucide-react";
 
-/** The side-menu frame with Inventory's menu: daily places, More (with a count), Admin, cart, account. */
+/** An app with a side menu (Inventory's): the shared top bar, the menu under it, the phone tab bar. */
 export default function SideMenuDemo() {
   const daily: AppSidebarItem[] = [
     { label: "Home", href: "#", icon: <Home />, active: true },
@@ -33,9 +34,16 @@ export default function SideMenuDemo() {
   const scan = { label: "Scan", icon: <ScanLine />, onClick: () => undefined };
   return (
     <AppSidebarLayout
+      appName="Inventory"
+      helpHref="#help"
+      apps={<AppSwitcher groups={null} />}
+      user={
+        <Button variant="ghost" size="sm">
+          Sign out
+        </Button>
+      }
       sidebar={
         <AppSidebar
-          appName="Inventory"
           primaryAction={scan}
           groups={[
             { items: daily },
@@ -57,15 +65,11 @@ export default function SideMenuDemo() {
             },
           ]}
           footerItems={[{ label: "Cart", href: "#cart", icon: <ShoppingCart />, count: 3, attention: true }]}
-          account={{ name: "Alex Example-Longname", href: "#settings" }}
         />
       }
       tabBar={<AppTabBar tabs={daily.slice(0, 3)} primaryAction={scan} />}
-      topRight={<AppSwitcher groups={null} />}
     >
-      <div className="mt-4">
-        <PageHeader title="Home" description="Loans due back, low stock and your requests." />
-      </div>
+      <PageHeader title="Home" description="Loans due back, low stock and your requests." />
     </AppSidebarLayout>
   );
 }

@@ -8,9 +8,10 @@ import { basename, extname, join } from "node:path";
 const LIB = "lib";
 const DESCRIPTIONS = {
   "app-sidebar":
-    "Side-menu app frame (the Inventory menu): logo, switcher, primary action, daily items, More, Admin, account footer, phone tab bar.",
+    "Side-menu app frame (the Inventory menu) under the shared top bar: primary action, daily places, More, Admin, phone tab bar.",
+  "app-top-bar": "The top bar every app has: logo and app name left; Help, Apps and account right.",
   "app-shell":
-    "MA app frame: logo, app name, nav (bottom bar on phones), app switcher or All apps link, user slot.",
+    "Frame for apps without a side menu: the shared top bar, the page, a phone tab bar.",
   "app-switcher":
     "Switch to another MA app: the person's apps in Authentik's sections, with search; falls back to All apps.",
   "section-nav": "Second-level nav row under the AppShell; scrolls sideways on phones.",
