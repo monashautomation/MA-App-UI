@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Alert, AlertDescription, AlertTitle } from "@monashautomation/ui/alert";
 import { AppShell } from "@monashautomation/ui/app-shell";
+import { AppSwitcher, type AppSwitcherGroup } from "@monashautomation/ui/app-switcher";
 import { Badge } from "@monashautomation/ui/badge";
 import { Button } from "@monashautomation/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@monashautomation/ui/card";
@@ -62,11 +63,57 @@ function Swatch({ name, varName }: { name: string; varName: string }) {
   );
 }
 
+/** What a member might see in the app switcher (from Authentik in a real app). */
+const DEMO_APPS: AppSwitcherGroup[] = [
+  {
+    label: "Automation Services",
+    apps: [
+      {
+        name: "Inventory System",
+        url: "https://inventory.monashautomation.com",
+        hint: "Borrow, return, consumables",
+        current: true,
+      },
+      {
+        name: "Skills",
+        url: "https://skills.monashautomation.com",
+        hint: "Inductions and engagement",
+      },
+      {
+        name: "Ticketing System",
+        url: "https://tickets.monashautomation.com",
+        hint: "Report and track problems",
+        down: true,
+      },
+      {
+        name: "A very long app name that has to truncate in a narrow menu",
+        url: "https://example.monashautomation.com",
+      },
+    ],
+  },
+  {
+    label: "Operations",
+    apps: [
+      {
+        name: "Finance Ledger",
+        url: "https://ledger.monashautomation.com",
+        hint: "Purchases and reimbursements",
+      },
+    ],
+  },
+  {
+    label: "Systems & Infrastructure",
+    collapsible: true,
+    apps: [{ name: "Grafana", url: "https://grafana.monashautomation.com" }],
+  },
+];
+
 export default function Showcase() {
   return (
     <AppShell
       appName="UI"
       helpHref="https://tickets.monashautomation.com"
+      apps={<AppSwitcher groups={DEMO_APPS} />}
       nav={[
         { label: "Home", href: "#start", icon: <Home className="size-4" />, active: true },
         { label: "Colours", href: "#colours", icon: <Palette className="size-4" /> },

@@ -7,7 +7,10 @@ import { basename, extname, join } from "node:path";
 
 const LIB = "lib";
 const DESCRIPTIONS = {
-  "app-shell": "MA app frame: logo, app name, nav (bottom bar on phones), All apps link, user slot.",
+  "app-shell":
+    "MA app frame: logo, app name, nav (bottom bar on phones), app switcher or All apps link, user slot.",
+  "app-switcher":
+    "Switch to another MA app: the person's apps in Authentik's sections, with search; falls back to All apps.",
   "section-nav": "Second-level nav row under the AppShell; scrolls sideways on phones.",
   "ma-logo": "Official Monash Automation logo and lettermark as SVG components (light/dark aware).",
   "page-header": "Page title, description and one primary action.",
