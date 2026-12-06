@@ -41,7 +41,9 @@ function writeOpen(sections: string[]) {
 }
 
 function Icon({ app }: { app: AppSwitcherApp }) {
-  if (!app.icon) {
+  // Icon links (e.g. Authentik's) can be expired or unreachable: show the letter instead.
+  const [broken, setBroken] = useState(false);
+  if (!app.icon || broken) {
     return (
       <span
         aria-hidden
@@ -59,6 +61,7 @@ function Icon({ app }: { app: AppSwitcherApp }) {
       height={32}
       loading="lazy"
       referrerPolicy="no-referrer"
+      onError={() => setBroken(true)}
       className="size-8 shrink-0 rounded-lg bg-secondary object-cover"
     />
   );
