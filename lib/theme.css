@@ -32,3 +32,14 @@
     color: var(--link);
   }
 }
+
+/* Quiet scrollbar for panels that scroll inside the page (AppShell's sidebar): thin, the colour of
+   a border, only noticeable on hover or focus. */
+.ma-scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.ma-scroll-quiet:hover,
+.ma-scroll-quiet:focus-within {
+  scrollbar-color: var(--border) transparent;
+}
