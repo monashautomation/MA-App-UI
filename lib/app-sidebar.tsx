@@ -73,6 +73,9 @@ export type AppSidebarAction = {
   onClick?: () => void;
 };
 
+/** What opened the phone menu (the tab bar's More), to return focus to when it closes. */
+let menuOpener: HTMLElement | null = null;
+
 function DefaultLink({ children, ...props }: AppSidebarLinkProps) {
   return <a {...props}>{children}</a>;
 }
@@ -244,12 +247,6 @@ function MenuBody({ primaryAction, groups, children, footerItems, link = Default
  */
 export function AppSidebar({ label = "Menu", ...props }: AppSidebarProps) {
   const { openMobile, setOpenMobile } = useSidebar();
-  // The sheet is opened from outside (the tab bar's More), so remember what had focus and
-  // put it back on close: keyboard and screen reader users keep their place.
-  const opener = React.useRef<HTMLElement | null>(null);
-  React.useEffect(() => {
-    if (openMobile && document.activeElement instanceof HTMLElement) opener.current = document.activeElement;
-  }, [openMobile]);
   return (
     <>
       <nav
@@ -262,9 +259,11 @@ export function AppSidebar({ label = "Menu", ...props }: AppSidebarProps) {
         <SheetContent
           side="left"
           onCloseAutoFocus={(e) => {
-            if (opener.current?.isConnected) {
+            // Opened from outside (the tab bar's More), so Radix has no trigger to return to:
+            // put focus back there, so keyboard and screen reader users keep their place.
+            if (menuOpener?.isConnected) {
               e.preventDefault();
-              opener.current.focus();
+              menuOpener.focus();
             }
           }}
           className="flex w-72 flex-col gap-0 bg-sidebar p-0 pt-10 text-sidebar-foreground md:hidden"
@@ -361,7 +360,10 @@ export function AppTabBar({ tabs, primaryAction, link = DefaultLink, hidden }: A
         )}
         <button
           type="button"
-          onClick={() => setOpenMobile(true)}
+          onClick={(e) => {
+            menuOpener = e.currentTarget;
+            setOpenMobile(true);
+          }}
           className={cn(phoneTabClass, phoneTabColour(false))}
         >
           <MoreHorizontal aria-hidden />
