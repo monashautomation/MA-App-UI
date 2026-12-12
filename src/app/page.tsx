@@ -264,6 +264,12 @@ export default function Showcase() {
               action={<Button>New request</Button>}
             />
             <SignInCard appName="Inventory" action={<Button>Sign in with Monash Automation</Button>} />
+            <SignInCard
+              appName="Inventory"
+              signingIn
+              revealAfterMs={600_000}
+              action={<Button>Sign in with Monash Automation</Button>}
+            />
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-8">
             <MaLogo className="h-10 w-auto" />

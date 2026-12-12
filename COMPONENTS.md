@@ -41,7 +41,7 @@ Import each from its own path, e.g. `import { Button } from "@monashautomation/u
 | `@monashautomation/ui/separator` | `Separator` |  |
 | `@monashautomation/ui/sheet` | `Sheet`, `SheetClose`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetTitle`, `SheetTrigger` |  |
 | `@monashautomation/ui/sidebar` | `Sidebar`, `SidebarContent`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupAction`, `SidebarGroupContent`, `SidebarGroupLabel`, `SidebarHeader`, `SidebarInput`, `SidebarInset`, `SidebarMenu`, `SidebarMenuAction`, `SidebarMenuBadge`, `SidebarMenuButton`, `SidebarMenuItem`, `SidebarMenuSkeleton`, `SidebarMenuSub`, `SidebarMenuSubButton`, `SidebarMenuSubItem`, `SidebarProvider`, `SidebarRail`, `SidebarSeparator`, `SidebarTrigger`, `useSidebar` |  |
-| `@monashautomation/ui/sign-in-card` | `SignInCard` | Signed-out landing card with the MA lettermark. |
+| `@monashautomation/ui/sign-in-card` | `SignInCard` | Signed-out landing card with the MA lettermark; `signingIn` shows "Signing you in…" while the app signs someone in by itself. |
 | `@monashautomation/ui/skeleton` | `Skeleton` |  |
 | `@monashautomation/ui/sonner` | `Toaster` |  |
 | `@monashautomation/ui/stat-tile` | `StatTile` | Headline number with label, context line and optional icon. |
