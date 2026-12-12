@@ -20,7 +20,8 @@ const DESCRIPTIONS = {
   "status-badge": "Status badge with meaning-only colours (success, warning, info, danger, neutral).",
   "empty-state": "Empty list/page state with one next step.",
   "outage-banner": "Site-wide outage/maintenance notice.",
-  "sign-in-card": "Signed-out landing card with the MA lettermark.",
+  "sign-in-card":
+    'Signed-out landing card with the MA lettermark; `signingIn` shows "Signing you in…" while the app signs someone in by itself.',
   "program-tag": "Program identity tag (Robotics, Manufacturing, Sustainability, Medtech).",
   "stat-tile": "Headline number with label, context line and optional icon.",
   meter: "Thin usage bar (quota, capacity, load) with caption; red past a threshold.",
