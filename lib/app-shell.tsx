@@ -13,6 +13,7 @@ export type { AppNavItem };
 export function AppShell({
   appName,
   appHref = "/",
+  homeUrl,
   libraryUrl,
   apps,
   helpHref,
@@ -24,6 +25,8 @@ export function AppShell({
   appName: string;
   appHref?: string;
   /** Where "All apps" goes when there's no `apps` switcher: the Automation Dashboard's Apps page. */
+  /** Where the Monash Automation logo goes (default: the Automation Dashboard). */
+  homeUrl?: string;
   libraryUrl?: string;
   /** The app switcher, e.g. <AppSwitcher groups={…} />. Replaces the plain "All apps" link. */
   apps?: ReactNode;
@@ -43,6 +46,7 @@ export function AppShell({
         appHref={appHref}
         nav={nav}
         helpHref={helpHref}
+        homeUrl={homeUrl}
         libraryUrl={libraryUrl}
         apps={apps}
         user={user}

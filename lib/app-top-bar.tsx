@@ -17,6 +17,9 @@ export type AppNavItem = {
  *
  *   [logo | app name]  [top-level links, small apps only]  ……  [Help] [Apps] [account]
  *
+ * The Monash Automation logo goes to the Automation Dashboard (the front door every app shares);
+ * the app name goes to this app's own home page.
+ *
  * Used by `AppShell` (apps without a side menu) and `AppSidebarLayout` (apps with one), so the
  * logo, app name, app switcher and account never move between apps. Works in server components.
  */
@@ -26,6 +29,7 @@ export function AppTopBar({
   appMenu,
   nav = [],
   helpHref,
+  homeUrl = "https://dash.monashautomation.com",
   libraryUrl = "https://dash.monashautomation.com/apps",
   apps,
   user,
@@ -38,6 +42,8 @@ export function AppTopBar({
   nav?: AppNavItem[];
   /** Help / "Report a problem". Same place on every page: WCAG 2.2 3.2.6. */
   helpHref?: string;
+  /** Where the Monash Automation logo goes: the Automation Dashboard. */
+  homeUrl?: string;
   /** Where "All apps" goes when there's no `apps` switcher: the Automation Dashboard's Apps page. */
   libraryUrl?: string;
   /** The app switcher, e.g. <AppSwitcher groups={…} /> or <ma-app-switcher>. */
@@ -51,13 +57,13 @@ export function AppTopBar({
     <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur">
       <div className="flex h-16 items-center gap-3 px-4 sm:gap-4">
         <a
-          href={appHref}
+          href={homeUrl}
           className="flex shrink-0 items-center text-foreground no-underline"
-          aria-label={appMenu ? `${appName} home` : undefined}
+          aria-label="Monash Automation dashboard"
         >
           {/* Phones get the lettermark, so the app name still fits beside it. */}
-          <MaLettermark title={appMenu ? "" : undefined} className="size-8 shrink-0 sm:hidden" />
-          <MaLogo title={appMenu ? "" : undefined} className="hidden h-7 w-auto shrink-0 sm:block" />
+          <MaLettermark title="" className="size-8 shrink-0 sm:hidden" />
+          <MaLogo title="" className="hidden h-7 w-auto shrink-0 sm:block" />
         </a>
         <div className="flex min-w-0 items-center border-l border-border pl-3">
           {appMenu ?? (
