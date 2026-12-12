@@ -380,6 +380,8 @@ export type AppSidebarLayoutProps = {
   /** Replaces the app name in the top bar with a switcher (Inventory ↔ Printing). */
   appMenu?: React.ReactNode;
   helpHref?: string;
+  /** Where the Monash Automation logo goes (default: the Automation Dashboard). */
+  homeUrl?: string;
   libraryUrl?: string;
   /** The app switcher (`<AppSwitcher>` or `<ma-app-switcher>`). */
   apps?: React.ReactNode;
@@ -406,6 +408,7 @@ export function AppSidebarLayout({
   appHref,
   appMenu,
   helpHref,
+  homeUrl,
   libraryUrl,
   apps,
   user,
@@ -423,6 +426,7 @@ export function AppSidebarLayout({
         appHref={appHref}
         appMenu={appMenu}
         helpHref={helpHref}
+        homeUrl={homeUrl}
         libraryUrl={libraryUrl}
         apps={apps}
         user={user}
