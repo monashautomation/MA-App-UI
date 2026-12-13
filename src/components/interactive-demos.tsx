@@ -15,6 +15,7 @@ import { Button } from "@monashautomation/ui/button";
 import { Checkbox } from "@monashautomation/ui/checkbox";
 import { Input } from "@monashautomation/ui/input";
 import { Label } from "@monashautomation/ui/label";
+import { NumberInput } from "@monashautomation/ui/number-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@monashautomation/ui/select";
 import { Toaster } from "@monashautomation/ui/sonner";
 import { Switch } from "@monashautomation/ui/switch";
@@ -25,6 +26,7 @@ import { toast } from "sonner";
 
 export function FormDemo() {
   const [notify, setNotify] = useState(true);
+  const [copies, setCopies] = useState<number | undefined>(1);
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <div className="grid gap-2">
@@ -52,6 +54,22 @@ export function FormDemo() {
       <div className="flex items-center gap-2">
         <Switch id="notify" checked={notify} onCheckedChange={setNotify} />
         <Label htmlFor="notify">Email me updates</Label>
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="copies">Label copies</Label>
+        <NumberInput
+          id="copies"
+          value={copies}
+          onValueChange={setCopies}
+          min={1}
+          max={50}
+          decrementLabel="Fewer copies"
+          incrementLabel="More copies"
+        />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="filament">Filament to restock (kg)</Label>
+        <NumberInput id="filament" defaultValue={2.5} min={0} step={0.5} decimals={1} />
       </div>
     </div>
   );

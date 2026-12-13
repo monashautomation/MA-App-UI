@@ -26,6 +26,8 @@ const DESCRIPTIONS = {
   "stat-tile": "Headline number with label, context line and optional icon.",
   meter: "Thin usage bar (quota, capacity, load) with caption; red past a threshold.",
   "copy-field": "Read-only value with a copy button (commands, addresses).",
+  "number-input":
+    "Number field with − and + buttons (44 px on phones), arrow keys, clamped to min/max; reports every change.",
   "choice-card": "Selectable option card (toggle button) for picking one of a few visible choices.",
   utils: "`cn()` for merging class names.",
   "use-mobile": "`useIsMobile()` hook.",

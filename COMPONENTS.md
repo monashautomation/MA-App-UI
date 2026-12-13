@@ -30,6 +30,7 @@ Import each from its own path, e.g. `import { Button } from "@monashautomation/u
 | `@monashautomation/ui/label` | `Label` |  |
 | `@monashautomation/ui/ma-logo` | `MaLogo`, `MaLettermark` | Official Monash Automation logo and lettermark as SVG components (light/dark aware). |
 | `@monashautomation/ui/meter` | `Meter` | Thin usage bar (quota, capacity, load) with caption; red past a threshold. |
+| `@monashautomation/ui/number-input` | `NumberInput`, `NumberInputProps` | Number field with − and + buttons (44 px on phones), arrow keys, clamped to min/max; reports every change. |
 | `@monashautomation/ui/outage-banner` | `OutageBanner` | Site-wide outage/maintenance notice. |
 | `@monashautomation/ui/page-header` | `PageHeader` | Page title, description and one primary action. |
 | `@monashautomation/ui/popover` | `Popover`, `PopoverAnchor`, `PopoverContent`, `PopoverTrigger` |  |
