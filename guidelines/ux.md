@@ -41,7 +41,14 @@ Design every list and page for **loading, empty, error, partial and full** befor
 - Loading: `Skeleton` shaped like the final content; show after ~200 ms, keep ≥ 400 ms once shown so it doesn't flash.
 - Empty: `EmptyState` with one clear next step. No dead ends.
 - Error: say what happened and what to do, in plain words; offer retry. Never show stack traces or raw server messages.
-- Success: toast (`sonner`) for background results; inline for results on the same screen. Async messages use `aria-live="polite"` (toasts do).
+- Success: every save, create, delete, remove, approve, upload or reorder ends in `toast.success(…)` (`import { toast } from "sonner"`) once the server has confirmed it, never before. One `<Toaster position="bottom-right" mobileOffset={{ bottom: 88 }} />` in the root layout shows them (the offset keeps them above the bottom menu on phones; leave it out only in apps without one). Same wording in every app:
+  - Short, past tense, sentence case, no full stop, naming the thing: "Details saved", "Role added", "Photo updated"; plain "Saved" when there's no short name.
+  - Fields that save by themselves say "Saved" too, with a fixed `id` so repeats don't stack: `toast.success("Saved", { id: "saved" })`.
+  - Saved but something else failed: `toast.warning` with the reason. Failed: `toast.error` in plain words, unless the error already shows next to the action. A save never fails silently: catch a dropped connection too.
+  - If the action moves to another page, the toast still shows there. Don't put the message in the URL.
+  - Don't add an inline "Saved" as well. Do keep inline results people need to read or copy (a new key, skipped rows, a link).
+  - No toast for filters, search, tabs, theme, sign-in or copy buttons that already say "Copied".
+- Async messages use `aria-live="polite"` (toasts do). Never move focus to a toast.
 - Optimistic updates are fine for low-risk actions; roll back and explain on failure.
 - Status uses `StatusBadge` and always has a text label, never colour alone.
 
